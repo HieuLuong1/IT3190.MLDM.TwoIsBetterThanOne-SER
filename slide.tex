@@ -1,0 +1,52 @@
+% !TEX program = xelatex
+\documentclass{beamer}
+\usepackage{fontspec}
+\usepackage[vietnamese]{babel}
+
+% Chọn giao diện (theme) và tông màu có sẵn
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Thông tin trang bìa
+\title{Tiêu đề bài thuyết trình}
+\subtitle{Phụ đề ngắn gọn}
+\author{Tên của bạn}
+\institute{Tên trường / Nhóm nghiên cứu}
+\date{\today}
+
+\begin{document}
+
+% Slide 1: Trang bìa
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Slide 2: Nội dung gạch đầu dòng xuất hiện lần lượt
+\begin{frame}{Nội dung chính}
+    \begin{itemize}
+        \item<1-> Ý thứ nhất (hiện đầu tiên)
+        \item<2-> Ý thứ hai (bấm chuyển trang mới hiện)
+        \item<3-> Công thức toán sắc nét: $E = mc^2$
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Chia 2 cột
+\begin{frame}{So sánh hai phương pháp}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Cột bên trái}
+        \begin{itemize}
+            \item Ưu điểm A
+            \item Ưu điểm B
+        \end{itemize}
+
+        \column{0.5\textwidth}
+        \textbf{Cột bên phải}
+        \begin{itemize}
+            \item Nhược điểm C
+            \item Nhược điểm D
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\end{document}
