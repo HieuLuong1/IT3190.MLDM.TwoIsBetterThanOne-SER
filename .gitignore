@@ -1,0 +1,55 @@
+## File trung gian cơ bản của LaTeX
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+## File đồng bộ giữa code và PDF (SyncTeX)
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+## File tài liệu tham khảo (BibTeX / Biber)
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+## File chỉ mục & thuật ngữ (Index / Glossary)
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.ist
+
+## File tạm của công cụ biên dịch (latexmk / minted / tikz)
+*.fdb_latexmk
+_minted*
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+*.ps
+
+## Bỏ qua file PDF xuất ra (Tùy chọn)
+# Bỏ dấu # ở dòng dưới nếu nhóm bạn không muốn push file PDF lên Git mà tự compile trên máy
+# *.pdf
