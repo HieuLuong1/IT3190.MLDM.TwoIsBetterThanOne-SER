@@ -8,10 +8,13 @@
 \usecolortheme{default}
 
 % Thông tin trang bìa
-\title{Tiêu đề bài thuyết trình}
-\subtitle{Phụ đề ngắn gọn}
-\author{Tên của bạn}
-\institute{Tên trường / Nhóm nghiên cứu}
+\title{Two is Better Than One}
+\subtitle{So sánh kết quả học đa miền giữa các mô hình học máy trên bài toán phân loại cảm xúc từ giọng nói}
+\author[Nhóm 24]{%
+    Nhóm 24 -- Mã lớp: 171145 -- Học phần: IT3190 \\[6pt]
+    \small\textit{GVHD: TS. Nguyễn Kiêm Hiếu -- Khoa Khoa học máy tính}
+}
+\institute{Đại học Bách Khoa Hà Nội}
 \date{\today}
 
 \begin{document}
@@ -21,32 +24,36 @@
     \titlepage
 \end{frame}
 
-% Slide 2: Nội dung gạch đầu dòng xuất hiện lần lượt
+% Slide 2: Nội dung chính (hiển thị toàn bộ trên 1 slide)
 \begin{frame}{Nội dung chính}
     \begin{itemize}
-        \item<1-> Ý thứ nhất (hiện đầu tiên)
-        \item<2-> Ý thứ hai (bấm chuyển trang mới hiện)
-        \item<3-> Công thức toán sắc nét: $E = mc^2$
+        \item Thông tin thành viên
+        \item Tài liệu tham khảo
+        \item Giới thiệu bài toán, đóng góp 
+        \item Các bộ dữ liệu sử dụng
+        \item Tiền xử lí dữ liệu 
+        \item Huấn luyện mô hình
+        \item Kết quả 
+        \item Hạn chế, phát triển trong tương lai 
+        \item Tạm kết
     \end{itemize}
 \end{frame}
 
-% Slide 3: Chia 2 cột
-\begin{frame}{So sánh hai phương pháp}
-    \begin{columns}
-        \column{0.5\textwidth}
-        \textbf{Cột bên trái}
-        \begin{itemize}
-            \item Ưu điểm A
-            \item Ưu điểm B
-        \end{itemize}
-
-        \column{0.5\textwidth}
-        \textbf{Cột bên phải}
-        \begin{itemize}
-            \item Nhược điểm C
-            \item Nhược điểm D
-        \end{itemize}
-    \end{columns}
+% Slide 3: Bảng thông tin thành viên (6 dòng 3 cột)
+\begin{frame}{Thông tin thành viên}
+    \centering
+    \renewcommand{\arraystretch}{1.35} % Tăng chiều cao mỗi dòng cho thoáng
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{|l|c|l|}
+        \hline
+        \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính} \\ \hline
+        Lương Quý Hiếu       & 20235711      & Lựa chọn bài toán \& Tiền xử lý \& Huấn luyện mô hình \\ \hline
+        Trần Minh Hiển       & 20235706      & Tiền xử lý \& Trích xuất đặc trưng \& Huấn luyện mô hình \\ \hline
+        Nguyễn Tuấn Anh       & 20235650      & Tiền xử lý \& Lựa chọn đặc trưng \& Huấn luyện mô hình \\ \hline
+        Đặng Kim Ngân       & 20225751      & Huấn luyện mô hình \& Phân tích lỗi \\ \hline
+        Nguyễn Xuân Hưng       & 20235742      & Huấn luyện mô hình \& Lựa chọn metrics \\ \hline
+    \end{tabular}
+    }
 \end{frame}
 
 \end{document}
