@@ -53,3 +53,6 @@ _minted*
 ## Bỏ qua file PDF xuất ra (Tùy chọn)
 # Bỏ dấu # ở dòng dưới nếu nhóm bạn không muốn push file PDF lên Git mà tự compile trên máy
 # *.pdf
+
+## Gói ZIP xuất ra để tải về
+*-LaTeX.zip

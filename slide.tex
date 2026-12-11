@@ -62,11 +62,11 @@
 \begin{frame}{Tài liệu tham khảo}
     \footnotesize % Giảm nhẹ cỡ chữ để chứa được 4-5 tài liệu thoáng mắt
     \begin{thebibliography}{9}
+        \bibitem{tess} Dupuis, K., \& Pichora-Fuller, M. K. (2010). \textit{Toronto Emotional Speech Set (TESS)}. University of Toronto, Psychology Department.
+
         \bibitem{cremad} Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., \& Verma, R. (2014). \textit{CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset}. IEEE Transactions on Affective Computing, 5(4), 377--390.
 
         \bibitem{ravdess} Livingstone, S. R., \& Russo, F. A. (2018). \textit{The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS)}. PLOS ONE, 13(5), e0196391.
-
-        \bibitem{tess} Dupuis, K., \& Pichora-Fuller, M. K. (2010). \textit{Toronto Emotional Speech Set (TESS)}. University of Toronto, Psychology Department.
 
     \end{thebibliography}
 \end{frame}
@@ -115,12 +115,88 @@
     \end{enumerate}
 \end{frame}
 
-% Slide 7: Tiền xử lý dữ liệu (Giữ chỗ)
-\begin{frame}{Tiền xử lý dữ liệu}
-    % Bạn điền nội dung tiền xử lý dữ liệu vào đây sau nhé
+% Slide 7: Các bộ dữ liệu sử dụng
+\begin{frame}{Các bộ dữ liệu sử dụng}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|p{0.19\textwidth}|p{0.38\textwidth}|p{0.36\textwidth}|}
+        \hline
+        \textbf{Bộ dữ liệu} & \textbf{Đặc trưng chính} & \textbf{Cách thu thập / nội dung} \\ \hline
+
+        \textbf{TESS} \newline
+        \textsuperscript{[1]} &
+        2 diễn viên nữ; 7 cảm xúc: \textit{anger, disgust, fear, happy, neutral, pleasant surprise, sad}; 2800 tệp âm thanh &
+        Hai diễn viên ở hai độ tuổi đọc 200 cụm từ có nội dung cố định với cảm xúc mong muốn \\ \hline
+
+        \textbf{CREMA-D} \newline
+        \textsuperscript{[2]} &
+        91 diễn viên; 7442 clip; 6 cảm xúc: \textit{angry, disgust, fear, happy, neutral, sad}; gồm mức độ biểu đạt khác nhau &
+        48 nam, 43 nữ đọc 12 câu theo 4 cường độ cảm xúc \textit{low, medium, high, unspecified}; dữ liệu chủ yếu là giọng nói \\ \hline
+
+        \textbf{RAVDESS} \newline
+        \textsuperscript{[3]} &
+        24 diễn viên (12 nam, 12 nữ); 1440 clip giọng nói; 8 trạng thái cảm xúc &
+        Các diễn viên chuyên nghiệp đọc hai câu mẫu ở hai mức cường độ; dạng biểu đạt gồm lời nói bình thường và lời nói mạnh \\ \hline
+    \end{tabular}%
+    }
 \end{frame}
 
-% Slide 8: Kết quả thực nghiệm
+% Slide 8: Chia dữ liệu phân tầng theo cảm xúc
+\begin{frame}{Chia dữ liệu theo cảm xúc}
+    \centering
+    \small
+    \textit{Chia ngẫu nhiên theo cảm xúc, theo tỉ lệ 70/15/15.}
+
+    \vspace{0.25cm}
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{6pt}
+    \small
+    \begin{tabular}{|l|r|r|r|r|r|r|r|r|r|}
+        \hline
+        \multirow{2}{*}{\textbf{Cảm xúc}} & \multicolumn{3}{c|}{\textbf{CREMA-D}} & \multicolumn{3}{c|}{\textbf{RAVDESS}} & \multicolumn{3}{c|}{\textbf{TESS}} \\ \cline{2-10}
+        & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} \\ \hline
+        Angry & 890 & 190 & 191 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Disgust & 890 & 191 & 190 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Fear & 890 & 191 & 190 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Happy & 890 & 191 & 190 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Neutral & 761 & 163 & 163 & 67 & 14 & 15 & 280 & 60 & 60 \\ \hline
+        Sad & 889 & 190 & 191 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        \textbf{Tổng} & \textbf{5210} & \textbf{1116} & \textbf{1115} & \textbf{737} & \textbf{159} & \textbf{160} & \textbf{1680} & \textbf{360} & \textbf{360} \\ \hline
+    \end{tabular}
+
+\end{frame}
+
+% Slide 9: Chia dữ liệu độc lập theo người nói
+\begin{frame}{Chia dữ liệu theo \texttt{speaker\_id}}
+    \centering
+    \small
+    \textit{Mỗi speaker chỉ thuộc một tập; mục tiêu 70/15/15 theo số speaker trong từng bộ.}
+
+    \vspace{0.25cm}
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{6pt}
+    \small
+    \begin{tabular}{|l|r|r|r|r|r|r|r|r|r|}
+        \hline
+        \multirow{2}{*}{\textbf{Cảm xúc}} & \multicolumn{3}{c|}{\textbf{CREMA-D}} & \multicolumn{3}{c|}{\textbf{RAVDESS}} & \multicolumn{3}{c|}{\textbf{TESS}} \\ \cline{2-10}
+        & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} \\ \hline
+        Angry & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Disgust & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Fear & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Happy & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Neutral & 764 & 168 & 155 & 68 & 16 & 12 & 200 & 0 & 200 \\ \hline
+        Sad & 893 & 196 & 181 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        \textbf{Tổng} & \textbf{5229} & \textbf{1148} & \textbf{1064} & \textbf{748} & \textbf{176} & \textbf{132} & \textbf{1200} & \textbf{0} & \textbf{1200} \\ \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \scriptsize\textbf{TESS không có validation:} chỉ có 2 speaker; muốn giữ speaker tách biệt thì phải chia một vào train, một vào test.
+\end{frame}
+
+% Slide 10: Kết quả thực nghiệm
 \begin{frame}{Kết quả thực nghiệm}
     \centering
     \scriptsize
