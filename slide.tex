@@ -3,6 +3,18 @@
 \usepackage{fontspec}
 \usepackage[vietnamese]{babel}
 \usepackage{multirow}
+\usepackage{tikz}
+
+\definecolor{ModelBlue}{RGB}{55,78,160}
+\definecolor{ModelTeal}{RGB}{35,139,136}
+\definecolor{ModelOrange}{RGB}{224,145,67}
+\definecolor{ModelPanel}{RGB}{244,247,252}
+\tikzset{
+    modelbox/.style={draw=ModelBlue!70, fill=white, rounded corners=4pt, align=center, inner sep=4pt, minimum height=0.62cm},
+    modeltree/.style={modelbox, fill=ModelBlue!12},
+    modelcombine/.style={modelbox, draw=ModelTeal!85!black, fill=ModelTeal!12},
+    modelarrow/.style={draw=ModelBlue!75, thick, ->, >=stealth}
+}
 
 % Chọn giao diện (theme) và tông màu có sẵn
 \usetheme{Madrid}
@@ -207,6 +219,157 @@
     \scriptsize\textbf{TESS không có validation:} chỉ có 2 speaker; muốn giữ speaker tách biệt thì phải chia một vào train, một vào test.
 \end{frame}
 
+% Phần 1: Giới thiệu ngắn gọn các mô hình
+\section{Mô hình sử dụng}
+
+\begin{frame}{Mô hình sử dụng}
+    \centering
+    \vspace{-0.05cm}
+    {\Large\bfseries\color{ModelBlue} Random Forest (RF)\par}
+    \vspace{0.25cm}
+    \begin{columns}[c,onlytextwidth]
+        \column{0.59\textwidth}
+        \centering
+        \begin{tikzpicture}[font=\scriptsize]
+            \path[fill=ModelPanel,rounded corners=8pt] (-3.55,-1.85) rectangle (3.55,1.85);
+            \node[modelbox,text width=1.05cm] (input) at (-2.8,0) {Mẫu\\âm thanh};
+            \node[modeltree,text width=0.78cm] (treea) at (-0.75,0.9) {Cây 1};
+            \node[modeltree,text width=0.78cm] (treeb) at (-0.75,0) {Cây 2};
+            \node[modeltree,text width=0.78cm] (treec) at (-0.75,-0.9) {Cây 3};
+            \node[modelcombine,text width=1.05cm] (vote) at (1.05,0) {Biểu quyết};
+            \node[modelbox,text width=0.9cm] (output) at (2.65,0) {Cảm xúc};
+            \draw[modelarrow] (input.east) -- (treea.west);
+            \draw[modelarrow] (input.east) -- (treeb.west);
+            \draw[modelarrow] (input.east) -- (treec.west);
+            \draw[modelarrow] (treea.east) -- (vote.west);
+            \draw[modelarrow] (treeb.east) -- (vote.west);
+            \draw[modelarrow] (treec.east) -- (vote.west);
+            \draw[modelarrow] (vote.east) -- (output.west);
+            \node[text=ModelBlue!80!black] at (-0.75,-1.48) {Mẫu và đặc trưng ngẫu nhiên};
+        \end{tikzpicture}
+        \column{0.36\textwidth}
+        \begin{minipage}[c][4.2cm][c]{\linewidth}
+            \small
+            {\color{ModelBlue}\bfseries Cốt lõi}\par
+            Nhiều cây học trên các mẫu và nhóm đặc trưng ngẫu nhiên; dự đoán cuối lấy theo đa số.\par
+            \vspace{0.3cm}
+            {\color{ModelTeal}\bfseries Trong bài toán}\par
+            Mô hình nền trên 355 đặc trưng âm học; làm mốc so sánh với SVM và XGBoost.
+        \end{minipage}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình sử dụng}
+    \centering
+    \vspace{-0.05cm}
+    {\Large\bfseries\color{ModelBlue} Support Vector Machine (SVM)\par}
+    \vspace{0.25cm}
+    \begin{columns}[c,onlytextwidth]
+        \column{0.59\textwidth}
+        \centering
+        \begin{tikzpicture}[font=\scriptsize]
+            \path[fill=ModelPanel,rounded corners=8pt] (-3.55,-1.85) rectangle (3.55,1.85);
+            \draw[->,draw=ModelBlue!65] (-2.65,-1.42) -- (2.7,-1.42) node[right] {$x_1$};
+            \draw[->,draw=ModelBlue!65] (-2.65,-1.42) -- (-2.65,1.35) node[above] {$x_2$};
+            \draw[draw=ModelOrange,dashed,thick] (-1.8,-0.72) -- (1.8,1.44);
+            \draw[draw=ModelBlue,line width=1.5pt] (-1.8,-1.17) -- (1.8,0.99);
+            \draw[draw=ModelOrange,dashed,thick] (-1.8,-1.62) -- (1.8,0.54);
+            \foreach \x/\y in {-1.65/-1.25,-1.3/-1.05,-1.05/-1.45} {
+                \node[circle,fill=ModelTeal,draw=ModelTeal!90!black,inner sep=2.2pt] at (\x,\y) {};
+            }
+            \foreach \x/\y in {1.65/1.2,1.25/1.12,1.0/0.85} {
+                \node[rectangle,fill=ModelOrange,draw=ModelOrange!80!black,inner sep=2.2pt] at (\x,\y) {};
+            }
+            \node[circle,fill=ModelTeal,draw=ModelOrange,line width=1.2pt,minimum size=0.28cm,inner sep=0pt] at (-0.45,-0.9) {};
+            \node[rectangle,fill=ModelOrange,draw=ModelBlue,line width=1.2pt,minimum size=0.28cm,inner sep=0pt] at (0.45,0.8) {};
+            \node[text=ModelBlue!80!black] at (0,-1.68) {Các điểm được tách bởi ranh giới tối ưu};
+        \end{tikzpicture}
+        \column{0.36\textwidth}
+        \begin{minipage}[c][4.2cm][c]{\linewidth}
+            \small
+            {\color{ModelBlue}\bfseries Cốt lõi}\par
+            Tìm ranh giới có biên lớn nhất; kernel RBF hỗ trợ phân loại phi tuyến.\par
+            \vspace{0.3cm}
+            {\color{ModelTeal}\bfseries Trong bài toán}\par
+            Chuẩn hóa vector đặc trưng trước khi phân loại cảm xúc; xác suất dự đoán cũng được dùng trong Soft Voting.
+        \end{minipage}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình sử dụng}
+    \centering
+    \vspace{-0.05cm}
+    {\Large\bfseries\color{ModelBlue} XGBoost\par}
+    \vspace{0.25cm}
+    \begin{columns}[c,onlytextwidth]
+        \column{0.59\textwidth}
+        \centering
+        \begin{tikzpicture}[font=\scriptsize]
+            \path[fill=ModelPanel,rounded corners=8pt] (-3.55,-1.85) rectangle (3.55,1.85);
+            \node[modelbox,text width=1.0cm] (start) at (-2.65,0) {Dự đoán\\ban đầu};
+            \node[modeltree,text width=0.78cm] (treeone) at (-1.25,0) {Cây 1};
+            \node[modelcombine,text width=0.9cm] (error) at (0.1,0) {Sai số};
+            \node[modeltree,text width=0.9cm] (treenext) at (1.45,0) {Cây tiếp\\theo};
+            \node[modelbox,text width=0.9cm] (result) at (2.8,0) {Cảm xúc};
+            \draw[modelarrow] (start.east) -- (treeone.west);
+            \draw[modelarrow] (treeone.east) -- (error.west);
+            \draw[modelarrow] (error.east) -- (treenext.west);
+            \draw[modelarrow] (treenext.east) -- (result.west);
+            \node[text=ModelBlue!80!black,align=center] at (0,-1.1) {Cộng dồn các cây để cải thiện\\dự đoán qua từng bước};
+        \end{tikzpicture}
+        \column{0.36\textwidth}
+        \begin{minipage}[c][4.2cm][c]{\linewidth}
+            \small
+            {\color{ModelBlue}\bfseries Cốt lõi}\par
+            Các cây được thêm tuần tự; cây sau tập trung giảm lỗi còn lại của tổ hợp trước.\par
+            \vspace{0.3cm}
+            {\color{ModelTeal}\bfseries Trong bài toán}\par
+            Mô hình nền cho dữ liệu dạng bảng và là thành phần thứ hai của Soft Voting.
+        \end{minipage}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình sử dụng}
+    \centering
+    \vspace{-0.05cm}
+    {\Large\bfseries\color{ModelBlue} Soft Voting (SVM + XGBoost)\par}
+    \vspace{0.25cm}
+    \begin{columns}[c,onlytextwidth]
+        \column{0.59\textwidth}
+        \centering
+        \begin{tikzpicture}[font=\scriptsize]
+            \path[fill=ModelPanel,rounded corners=8pt] (-3.55,-1.85) rectangle (3.55,1.85);
+            \node[modelbox,text width=0.95cm] (input) at (-2.85,0) {Đặc trưng};
+            \node[modeltree,text width=0.78cm] (svm) at (-1.15,0.82) {SVM};
+            \node[modeltree,text width=0.92cm] (xgb) at (-1.15,-0.82) {XGBoost};
+            \node[modelbox,text width=0.88cm] (psvm) at (0.4,0.82) {$P_{\rm SVM}$};
+            \node[modelbox,text width=0.88cm] (pxgb) at (0.4,-0.82) {$P_{\rm XGB}$};
+            \node[modelcombine,text width=1.05cm] (blend) at (2.0,0) {Trộn xác\\suất};
+            \node[modelbox,text width=0.75cm] (emotion) at (3.15,0) {Cảm xúc};
+            \draw[modelarrow] (input.east) -- (svm.west);
+            \draw[modelarrow] (input.east) -- (xgb.west);
+            \draw[modelarrow] (svm.east) -- (psvm.west);
+            \draw[modelarrow] (xgb.east) -- (pxgb.west);
+            \draw[modelarrow] (psvm.east) -- (blend.west);
+            \draw[modelarrow] (pxgb.east) -- (blend.west);
+            \draw[modelarrow] (blend.east) -- (emotion.west);
+            \node[text=ModelBlue] at (1.3,0.52) {$\alpha$};
+            \node[text=ModelBlue] at (1.3,-0.52) {$1-\alpha$};
+        \end{tikzpicture}
+        \column{0.36\textwidth}
+        \begin{minipage}[c][4.2cm][c]{\linewidth}
+            \small
+            {\color{ModelBlue}\bfseries Cốt lõi}\par
+            Kết hợp xác suất của SVM và XGBoost; chọn cảm xúc có xác suất tổng hợp cao nhất.\par
+            \vspace{0.25cm}
+            {\color{ModelTeal}\bfseries Trọng số}\par
+            $\displaystyle P=\alpha P_{\rm SVM}+(1-\alpha)P_{\rm XGBoost}$\par
+            $\alpha$ được chọn trên validation; giá trị cụ thể trình bày ở phần huấn luyện.
+        \end{minipage}
+    \end{columns}
+\end{frame}
+
+% Slide 14: Kết quả thực nghiệm
 \section{Kết quả thực nghiệm}
 \begin{frame}{Kết quả thực nghiệm}
     \centering
