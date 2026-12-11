@@ -25,53 +25,61 @@
 \begin{frame}
     \titlepage
 \end{frame}
-
-% Slide 2: Nội dung chính (hiển thị toàn bộ trên 1 slide)
+% ==============================================================================
+% HƯỚNG DẪN THỨ TỰ CÁC PHẦN & CÁCH THÊM SLIDE CHO THÀNH VIÊN NHÓM:
+% Mỗi khi thêm slide mới cho một mục, nhớ đặt lệnh \section{Tên mục} ở ngay
+% phía trên \begin{frame}{...} và biên dịch 2 lần để tự động cập nhật Mục lục.
+%
+% Thứ tự chuẩn của toàn bài:
+%   1. Thông tin thành viên                 (Đã có - Slide 3)
+%   2. Tài liệu tham khảo                  (Đã có - Slide 4)
+%   3. Giới thiệu bài toán                 (Đã có - Slide 5)
+%   4. Đóng góp chính                      (Đã có - Slide 6)
+%   5. Các bộ dữ liệu sử dụng              --> [CHÈN VÀO TRƯỚC MỤC 6]
+%   6. Tiền xử lý dữ liệu                  (Đã có khung - Slide 7)
+%   7. Huấn luyện mô hình                  --> [CHÈN VÀO GIỮA MỤC 6 VÀ MỤC 8]
+%   8. Kết quả thực nghiệm                 (Đã có - Slide 8)
+%   9. Hạn chế, hướng phát triển tương lai --> [CHÈN VÀO SAU MỤC 8]
+%  10. Kết luận                            --> [CHÈN VÀO CUỐI CÙNG, TRƯỚC \end{document}]
+% ==============================================================================
+% Slide 2: Nội dung chính (Tự động tạo mục lục có hyperlink nhảy trang)
 \begin{frame}{Nội dung chính}
-    \begin{itemize}
-        \item Thông tin thành viên
-        \item Tài liệu tham khảo
-        \item Giới thiệu bài toán, đóng góp 
-        \item Các bộ dữ liệu sử dụng
-        \item Tiền xử lí dữ liệu 
-        \item Huấn luyện mô hình
-        \item Kết quả 
-        \item Hạn chế, phát triển trong tương lai 
-        \item Kết luận
-    \end{itemize}
+    \tableofcontents
 \end{frame}
 
-% Slide 3: Bảng thông tin thành viên (6 dòng 3 cột)
+% Slide 3: Bảng thông tin thành viên
+\section{Thông tin thành viên}
 \begin{frame}{Thông tin thành viên}
     \centering
-    \renewcommand{\arraystretch}{1.35} % Tăng chiều cao mỗi dòng cho thoáng
-    \resizebox{\textwidth}{!}{
+    \renewcommand{\arraystretch}{1.35}
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{|l|c|l|}
         \hline
         \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính} \\ \hline
-        Lương Quý Hiếu       & 20235711      & Lựa chọn bài toán \& Tiền xử lý \& Huấn luyện mô hình \\ \hline
-        Trần Minh Hiển       & 20235706      & Tiền xử lý \& Trích xuất đặc trưng \& Huấn luyện mô hình \\ \hline
-        Nguyễn Tuấn Anh       & 20235650      & Tiền xử lý \& Lựa chọn đặc trưng \& Huấn luyện mô hình \\ \hline
-        Đặng Kim Ngân       & 20225751      & Huấn luyện mô hình \& Phân tích lỗi \\ \hline
-        Nguyễn Xuân Hưng       & 20235742      & Huấn luyện mô hình \& Lựa chọn metrics \\ \hline
-    \end{tabular}
+        Lương Quý Hiếu     & 20235711      & Lựa chọn bài toán \& Tiền xử lý \& Huấn luyện mô hình \\ \hline
+        Trần Minh Hiển     & 20235706      & Tiền xử lý \& Trích xuất đặc trưng \& Huấn luyện mô hình \\ \hline
+        Nguyễn Tuấn Anh    & 20235650      & Tiền xử lý \& Lựa chọn đặc trưng \& Huấn luyện mô hình \\ \hline
+        Đặng Kim Ngân      & 20225751      & Huấn luyện mô hình \& Phân tích lỗi \\ \hline
+        Nguyễn Xuân Hưng   & 20235742      & Huấn luyện mô hình \& Lựa chọn metrics \\ \hline
+    \end{tabular}%
     }
 \end{frame}
 
 % Slide 4: Tài liệu tham khảo
+\section{Tài liệu tham khảo}
 \begin{frame}{Tài liệu tham khảo}
-    \footnotesize % Giảm nhẹ cỡ chữ để chứa được 4-5 tài liệu thoáng mắt
+    \footnotesize
     \begin{thebibliography}{9}
         \bibitem{cremad} Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., \& Verma, R. (2014). \textit{CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset}. IEEE Transactions on Affective Computing, 5(4), 377--390.
 
         \bibitem{ravdess} Livingstone, S. R., \& Russo, F. A. (2018). \textit{The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS)}. PLOS ONE, 13(5), e0196391.
 
         \bibitem{tess} Dupuis, K., \& Pichora-Fuller, M. K. (2010). \textit{Toronto Emotional Speech Set (TESS)}. University of Toronto, Psychology Department.
-
     \end{thebibliography}
 \end{frame}
 
 % Slide 5: Giới thiệu bài toán
+\section{Giới thiệu bài toán}
 \begin{frame}{Giới thiệu bài toán}
     \begin{block}{Bài toán Phân loại cảm xúc từ giọng nói (Speech Emotion Recognition - SER)}
         Nhận diện trạng thái cảm xúc của người nói (Vui, Buồn, Giận dữ, Sợ hãi, Ghê tởm, Trung tính...) từ tín hiệu âm thanh thu âm bởi các diễn viên.
@@ -115,12 +123,14 @@
     \end{enumerate}
 \end{frame}
 
-% Slide 7: Tiền xử lý dữ liệu (Giữ chỗ)
+% Slide 7: Tiền xử lý dữ liệu
+\section{Tiền xử lý dữ liệu}
 \begin{frame}{Tiền xử lý dữ liệu}
     % Bạn điền nội dung tiền xử lý dữ liệu vào đây sau nhé
 \end{frame}
 
 % Slide 8: Kết quả thực nghiệm
+\section{Kết quả thực nghiệm}
 \begin{frame}{Kết quả thực nghiệm}
     \centering
     \scriptsize
