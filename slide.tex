@@ -1,21 +1,23 @@
 % !TEX program = xelatex
-\documentclass{beamer}
+\documentclass[aspectratio=169]{beamer}
 \usepackage{fontspec}
 \usepackage[vietnamese]{babel}
+\usepackage{multirow}
 
 % Chọn giao diện (theme) và tông màu có sẵn
 \usetheme{Madrid}
 \usecolortheme{default}
 
 % Thông tin trang bìa
-\title{Two is Better Than One}
+\title[Two is Better Than One]{Two is Better Than One}
 \subtitle{So sánh kết quả học đa miền giữa các mô hình học máy trên bài toán phân loại cảm xúc từ giọng nói}
 \author[Nhóm 24]{%
     Nhóm 24 -- Mã lớp: 171145 -- Học phần: IT3190 \\[6pt]
     \small\textit{GVHD: TS. Nguyễn Kiêm Hiếu -- Khoa Khoa học máy tính}
 }
-\institute{Đại học Bách Khoa Hà Nội}
+\institute[ĐHBK Hà Nội]{Đại học Bách Khoa Hà Nội}
 \date{\today}
+\setbeamertemplate{bibliography item}{\insertbiblabel}
 
 \begin{document}
 
@@ -54,6 +56,109 @@
         Nguyễn Xuân Hưng       & 20235742      & Huấn luyện mô hình \& Lựa chọn metrics \\ \hline
     \end{tabular}
     }
+\end{frame}
+
+% Slide 4: Tài liệu tham khảo
+\begin{frame}{Tài liệu tham khảo}
+    \footnotesize % Giảm nhẹ cỡ chữ để chứa được 4-5 tài liệu thoáng mắt
+    \begin{thebibliography}{9}
+        \bibitem{cremad} Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., \& Verma, R. (2014). \textit{CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset}. IEEE Transactions on Affective Computing, 5(4), 377--390.
+
+        \bibitem{ravdess} Livingstone, S. R., \& Russo, F. A. (2018). \textit{The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS)}. PLOS ONE, 13(5), e0196391.
+
+        \bibitem{tess} Dupuis, K., \& Pichora-Fuller, M. K. (2010). \textit{Toronto Emotional Speech Set (TESS)}. University of Toronto, Psychology Department.
+
+    \end{thebibliography}
+\end{frame}
+
+% Slide 5: Giới thiệu bài toán
+\begin{frame}{Giới thiệu bài toán}
+    \begin{block}{Bài toán Phân loại cảm xúc từ giọng nói (Speech Emotion Recognition - SER)}
+        Nhận diện trạng thái cảm xúc của người nói (Vui, Buồn, Giận dữ, Sợ hãi, Ghê tởm, Trung tính...) từ tín hiệu âm thanh thu âm bởi các diễn viên.
+    \end{block}
+
+    \vspace{0.25cm}
+
+    \textbf{Các thách thức chính:}
+    \begin{itemize}
+        \item \textbf{Đặc thù bài toán nhận dạng cảm xúc:}
+        \begin{itemize}
+            \item Tín hiệu cảm xúc bị chi phối mạnh bởi đặc điểm âm sắc tự nhiên của từng người nói như \textbf{giới tính, độ tuổi} và \textbf{mức độ bộc lộ} cảm xúc.
+        \end{itemize}
+
+        \vspace{0.15cm}
+
+        \item \textbf{Đặc thù bài toán học đa miền (Multi-Domain):}
+        \begin{itemize}
+            \item \textbf{Điều kiện thu âm \& lưu trữ:} Thiết bị ghi âm, nhiễu nền, tần số lấy mẫu và định dạng lưu trữ file khác nhau giữa các bộ dữ liệu.
+            \item \textbf{Sự khác biệt trong biểu đạt:} Cách nhấn nhá, ngữ điệu và cường độ âm thanh phát ra không đồng nhất giữa các miền dữ liệu.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% Slide 6: Đóng góp chính
+\begin{frame}{Đóng góp chính}
+    \begin{enumerate}
+        \item \textbf{Xây dựng bộ dữ liệu dạng bảng đa miền (Multi-Domain Tabular Dataset):}
+        \begin{itemize}
+            \item Tổng hợp và đồng bộ dữ liệu từ 3 nguồn (CREMA-D, RAVDESS, TESS) cho bài toán phân loại \textbf{6 nhãn cảm xúc} cơ bản.
+            \item Trích xuất hệ thống gồm \textbf{355 đặc trưng} âm học và phổ (MFCC, thống kê năng lượng, cao độ, tốc độ nói, khoảng lặng...) phục vụ huấn luyện các mô hình học máy truyền thống.
+        \end{itemize}
+
+        \vspace{0.3cm}
+
+        \item \textbf{Hệ thống bảng so sánh hiệu năng các mô hình học máy:}
+        \begin{itemize}
+            \item Thực nghiệm, tinh chỉnh siêu tham số và lập bảng đối chiếu chi tiết kết quả phân loại 6 cảm xúc giữa các mô hình đơn lẻ (\textbf{Random Forest, SVM, XGBoost}) và mô hình kết hợp (\textbf{Soft Voting, Stacking}).
+            \item Đánh giá toàn diện trên cả tập dữ liệu gộp lẫn từng miền riêng biệt thông qua các độ đo \textbf{Accuracy} và \textbf{Macro-F1}. Ngoài ra có sử dụng Ma trận nhầm lẫn trong phân tích và đánh giá mô hình.
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+% Slide 7: Tiền xử lý dữ liệu (Giữ chỗ)
+\begin{frame}{Tiền xử lý dữ liệu}
+    % Bạn điền nội dung tiền xử lý dữ liệu vào đây sau nhé
+\end{frame}
+
+% Slide 8: Kết quả thực nghiệm
+\begin{frame}{Kết quả thực nghiệm}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    \textbf{1. Chia theo cảm xúc} \\[2pt]
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{2}{c|}{\textbf{CREMA-D}} & \multicolumn{2}{c|}{\textbf{RAVDESS}} & \multicolumn{2}{c|}{\textbf{TESS}} \\ \cline{2-7} 
+         & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} \\ \hline
+        Random Forest & 0.5686 $\pm$ 0.0079 & 0.5556 $\pm$ 0.0084 & 0.7271 $\pm$ 0.0078 & 0.7293 $\pm$ 0.0078 & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
+        SVM           & 0.6188 $\pm$ 0.0000 & 0.6151 $\pm$ 0.0000 & 0.7688 $\pm$ 0.0000 & 0.7698 $\pm$ 0.0000 & \underline{0.9944 $\pm$ 0.0000} & \underline{0.9945 $\pm$ 0.0000} \\ \hline
+        XGBoost       & 0.6072 $\pm$ 0.0019 & 0.6010 $\pm$ 0.0024 & 0.7438 $\pm$ 0.0102 & 0.7484 $\pm$ 0.0121 & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
+        Soft Voting   & \textbf{0.6430 $\pm$ 0.0007} & \textbf{0.6401 $\pm$ 0.0009} & \textbf{0.7958 $\pm$ 0.0029} & \textbf{0.8029 $\pm$ 0.0026} & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
+        Stacking      & \underline{0.6398 $\pm$ 0.0015} & \underline{0.6384 $\pm$ 0.0015} & \underline{0.7792 $\pm$ 0.0106} & \underline{0.7890 $\pm$ 0.0106} & \underline{0.9944 $\pm$ 0.0000} & \underline{0.9945 $\pm$ 0.0000} \\ \hline
+    \end{tabular}%
+    }
+
+    \vspace{0.2cm}
+
+    \textbf{2. Chia theo speaker\_id} \\[2pt]
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{2}{c|}{\textbf{CREMA-D}} & \multicolumn{2}{c|}{\textbf{RAVDESS}} & \multicolumn{2}{c|}{\textbf{TESS}} \\ \cline{2-7} 
+         & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} \\ \hline
+        Random Forest & 0.5733 $\pm$ 0.0040 & 0.5670 $\pm$ 0.0048 & 0.5253 $\pm$ 0.0143 & 0.5222 $\pm$ 0.0105 & 0.3114 $\pm$ 0.0128 & 0.2281 $\pm$ 0.0198 \\ \hline
+        SVM           & 0.6311 $\pm$ 0.0000 & 0.6331 $\pm$ 0.0000 & 0.6439 $\pm$ 0.0000 & 0.6502 $\pm$ 0.0000 & \textbf{0.6175 $\pm$ 0.0000} & \textbf{0.5746 $\pm$ 0.0000} \\ \hline
+        XGBoost       & 0.6164 $\pm$ 0.0050 & 0.6180 $\pm$ 0.0050 & 0.6263 $\pm$ 0.0156 & 0.6240 $\pm$ 0.0209 & 0.3683 $\pm$ 0.0088 & 0.3010 $\pm$ 0.0116 \\ \hline
+        Soft Voting   & \textbf{0.6409 $\pm$ 0.0058} & \textbf{0.6422 $\pm$ 0.0054} & \textbf{0.6919 $\pm$ 0.0094} & \textbf{0.6967 $\pm$ 0.0074} & \underline{0.4389 $\pm$ 0.0081} & \underline{0.3838 $\pm$ 0.0101} \\ \hline
+        Stacking      & \underline{0.6396 $\pm$ 0.0035} & \underline{0.6420 $\pm$ 0.0037} & \underline{0.6717 $\pm$ 0.0094} & \underline{0.6744 $\pm$ 0.0094} & 0.3844 $\pm$ 0.0073 & 0.3088 $\pm$ 0.0118 \\ \hline
+    \end{tabular}%
+    }
+
+    \vspace{0.2cm}
+    \scriptsize\textit{*Các giá trị \textbf{in đậm} là giá trị cao nhất, giá trị \underline{gạch chân} là giá trị cao thứ 2 ở trong bảng.}
 \end{frame}
 
 \end{document}
