@@ -2,8 +2,11 @@
 \documentclass[aspectratio=169]{beamer}
 \usepackage{fontspec}
 \usepackage[vietnamese]{babel}
+\usepackage{graphicx}
 \usepackage{multirow}
 \usepackage{tikz}
+
+\graphicspath{{/mnt/c/Users/ThinkPad/Downloads/IT3190.MLDM.Customer-Clustering/Hinhve/}}
 
 \definecolor{ModelBlue}{RGB}{55,78,160}
 \definecolor{ModelTeal}{RGB}{35,139,136}
@@ -37,23 +40,7 @@
 \begin{frame}
     \titlepage
 \end{frame}
-% ==============================================================================
-% HƯỚNG DẪN THỨ TỰ CÁC PHẦN & CÁCH THÊM SLIDE CHO THÀNH VIÊN NHÓM:
-% Mỗi khi thêm slide mới cho một mục, nhớ đặt lệnh \section{Tên mục} ở ngay
-% phía trên \begin{frame}{...} và biên dịch 2 lần để tự động cập nhật Mục lục.
-%
-% Thứ tự chuẩn của toàn bài:
-%   1. Thông tin thành viên                 (Đã có - Slide 3)
-%   2. Tài liệu tham khảo                  (Đã có - Slide 4)
-%   3. Giới thiệu bài toán                 (Đã có - Slide 5)
-%   4. Đóng góp chính                      (Đã có - Slide 6)
-%   5. Các bộ dữ liệu sử dụng              --> [CHÈN VÀO TRƯỚC MỤC 6]
-%   6. Tiền xử lý dữ liệu                  (Đã có khung - Slide 7)
-%   7. Huấn luyện mô hình                  --> [CHÈN VÀO GIỮA MỤC 6 VÀ MỤC 8]
-%   8. Kết quả thực nghiệm                 (Đã có - Slide 8)
-%   9. Hạn chế, hướng phát triển tương lai --> [CHÈN VÀO SAU MỤC 8]
-%  10. Kết luận                            --> [CHÈN VÀO CUỐI CÙNG, TRƯỚC \end{document}]
-% ==============================================================================
+
 % Slide 2: Nội dung chính (Tự động tạo mục lục có hyperlink nhảy trang)
 \begin{frame}{Nội dung chính}
     \tableofcontents
@@ -68,11 +55,11 @@
     \begin{tabular}{|l|c|l|}
         \hline
         \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính} \\ \hline
-        Lương Quý Hiếu     & 20235711      & Lựa chọn bài toán \& Tiền xử lý \& Huấn luyện mô hình \\ \hline
-        Trần Minh Hiển     & 20235706      & Tiền xử lý \& Trích xuất đặc trưng \& Huấn luyện mô hình \\ \hline
-        Nguyễn Tuấn Anh    & 20235650      & Tiền xử lý \& Lựa chọn đặc trưng \& Huấn luyện mô hình \\ \hline
-        Đặng Kim Ngân      & 20225751      & Huấn luyện mô hình \& Phân tích lỗi \\ \hline
-        Nguyễn Xuân Hưng   & 20235742      & Huấn luyện mô hình \& Lựa chọn metrics \\ \hline
+        Lương Quý Hiếu     & 20235711      & Phát biểu bài toán \& Tiền xử lý dữ liệu trên librosa \& Huấn luyện mô hình SVM, RF, Soft-Voting \& Slide, Báo cáo \\ \hline
+        Trần Minh Hiển     & 20235706      & Tiền xử lý dữ liệu trên openSmile \& Trích xuất đặc trưng \& Huấn luyện mô hình SVM, RF \& Đóng gói ứng dụng \\ \hline
+        Nguyễn Tuấn Anh    & 20235650      & Lựa chọn metrics \& Huấn luyện mô hình XGBoost, SVM, RF \& Slide \\ \hline
+        Đặng Kim Ngân      & 20225751      & Huấn luyện mô hình Soft-Voting, Stacking \& Phân tích lỗi \& Báo cáo \\ \hline
+        Nguyễn Xuân Hưng   & 20235742      & Huấn luyện mô hình RF, Soft-Voting, Stacking \& Báo cáo \\ \hline
     \end{tabular}%
     }
 \end{frame}
@@ -96,33 +83,39 @@
     \end{thebibliography}
 \end{frame}
 
-% Slide 5: Giới thiệu bài toán
+% Slide 5: Giới thiệu bài toán (Định nghĩa & Sơ đồ)
 \section{Giới thiệu bài toán}
 \begin{frame}{Giới thiệu bài toán}
     \begin{block}{Bài toán Phân loại cảm xúc từ giọng nói (Speech Emotion Recognition - SER)}
-        Nhận diện trạng thái cảm xúc của người nói (Vui, Buồn, Giận dữ, Sợ hãi, Ghê tởm, Trung tính...) từ tín hiệu âm thanh thu âm bởi các diễn viên.
+        Nhận diện 6 trạng thái cảm xúc của người nói (Vui, Buồn, Giận dữ, Sợ hãi, Ghê tởm, Trung tính, Hạnh phúc) từ tín hiệu âm thanh thu âm bởi các diễn viên.
     \end{block}
 
-    \vspace{0.25cm}
+    \vspace{0.2cm}
+    \begin{center}
+        \includegraphics[width=0.92\linewidth, height=0.52\textheight, keepaspectratio]{{flowio.drawio}.png}
+    \end{center}
+\end{frame}
 
+% Slide 6: Giới thiệu bài toán (Các thách thức chính)
+\begin{frame}{Giới thiệu bài toán}
     \textbf{Các thách thức chính:}
+    \vspace{0.15cm}
     \begin{itemize}
         \item \textbf{Đặc thù bài toán nhận dạng cảm xúc:}
         \begin{itemize}
             \item Tín hiệu cảm xúc bị chi phối mạnh bởi đặc điểm âm sắc tự nhiên của từng người nói như \textbf{giới tính, độ tuổi} và \textbf{mức độ bộc lộ} cảm xúc.
         \end{itemize}
 
-        \vspace{0.15cm}
+        \vspace{0.25cm}
 
         \item \textbf{Đặc thù bài toán học đa miền (Multi-Domain):}
         \begin{itemize}
             \item \textbf{Điều kiện thu âm \& lưu trữ:} Thiết bị ghi âm, nhiễu nền, tần số lấy mẫu và định dạng lưu trữ file khác nhau giữa các bộ dữ liệu.
-            \item \textbf{Sự khác biệt trong biểu đạt:} Cách nhấn nhá, ngữ điệu và cường độ âm thanh phát ra không đồng nhất giữa các miền dữ liệu.
         \end{itemize}
     \end{itemize}
 \end{frame}
 
-% Slide 6: Đóng góp chính
+% Slide 7: Đóng góp chính
 \begin{frame}{Đóng góp chính}
     \begin{enumerate}
         \item \textbf{Xây dựng bộ dữ liệu dạng bảng đa miền (Multi-Domain Tabular Dataset):}
@@ -138,11 +131,13 @@
             \item Thực nghiệm, tinh chỉnh siêu tham số và lập bảng đối chiếu chi tiết kết quả phân loại 6 cảm xúc giữa các mô hình đơn lẻ (\textbf{Random Forest, SVM, XGBoost}) và mô hình kết hợp (\textbf{Soft Voting, Stacking}).
             \item Đánh giá toàn diện trên cả tập dữ liệu từng miền riêng biệt thông qua các độ đo \textbf{Accuracy} và \textbf{Macro-F1}. Ngoài ra có sử dụng Ma trận nhầm lẫn trong phân tích và đánh giá mô hình.
         \end{itemize}
+
+        \item \textbf{Ứng dụng có giao diện dùng để phân loại cảm xúc}
     \end{enumerate}
 \end{frame}
 
-\section{Tiền xử lý dữ liệu}
-% Slide 7: Các bộ dữ liệu sử dụng
+\section{Bộ dữ liệu}
+% Slide 8: Các bộ dữ liệu sử dụng
 \begin{frame}{Các bộ dữ liệu sử dụng}
     \centering
     \small
@@ -171,7 +166,7 @@
     }
 \end{frame}
 
-% Slide 8: Chia dữ liệu phân tầng theo cảm xúc
+% Slide 9: Chia dữ liệu phân tầng theo cảm xúc
 \begin{frame}{Chia dữ liệu theo cảm xúc}
     \centering
     \footnotesize
@@ -196,7 +191,7 @@
 
 \end{frame}
 
-% Slide 9: Chia dữ liệu độc lập theo người nói
+% Slide 10: Chia dữ liệu độc lập theo người nói
 \begin{frame}{Chia dữ liệu theo \texttt{speaker\_id}}
     \centering
     \small
@@ -223,346 +218,203 @@
     \scriptsize\textbf{TESS không có validation:} chỉ có 2 speaker; muốn giữ speaker tách biệt thì phải chia một vào train, một vào test.
 \end{frame}
 
-% Phần 1: Giới thiệu các mô hình
+% Phần 1: Giới thiệu các mô hình (5 slide gọn, 2 cột)
 \section{Mô hình sử dụng}
 
-\begin{frame}{Mô hình sử dụng}
-    \centering
-    {\Large\bfseries\color{ModelBlue} Random Forest (RF)\par}
-    \raggedright
-    \vspace{0.25cm}
+% Slide 1: Random Forest
+\begin{frame}{Mô hình sử dụng: Random Forest (RF)}
     \begin{columns}[T,onlytextwidth]
-        \column{0.485\textwidth}
-        \begin{block}{01 / Ý tưởng thuật toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Kết hợp nhiều cây quyết định. Mỗi cây học trên mẫu và tập đặc trưng ngẫu nhiên; cảm xúc cuối cùng được chọn theo đa số phiếu.
-            \end{minipage}
-        \end{block}
-        \column{0.485\textwidth}
-        \begin{block}{02 / Trong bài toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Phân loại cảm xúc từ 355 đặc trưng âm học; tạo mốc so sánh với SVM và XGBoost.
-            \end{minipage}
-        \end{block}
+        \column{0.44\textwidth}
+        \textbf{\color{ModelBlue}Ý tưởng thuật toán}
+        \vspace{0.15cm}
+        \begin{itemize}
+            \item Kết hợp nhiều cây quyết định độc lập lại với nhau.
+            \item Mỗi cây được huấn luyện trên một tập mẫu con và tập đặc trưng chọn ngẫu nhiên.
+            \item Nhãn cảm xúc cuối cùng được quyết định theo đa số phiếu bầu từ các cây.
+        \end{itemize}
+
+        \column{0.53\textwidth}
+        \textbf{\color{ModelBlue}Siêu tham số đã chọn}
+        \vspace{0.1cm}
+        \scriptsize
+        \renewcommand{\arraystretch}{1.05}
+        \begin{tabular}{|p{0.52\linewidth}|p{0.38\linewidth}|}
+            \hline
+            \textbf{Tham số} & \textbf{Giá trị} \\ \hline
+            \multicolumn{2}{|l|}{\textbf{1. Chia theo cảm xúc}} \\ \hline
+            \texttt{criterion} & \texttt{entropy} \\ \hline
+            \texttt{n\_estimators} & 200 \\ \hline
+            \texttt{max\_depth} & 25 \\ \hline
+            \texttt{max\_features} & 0.15 \\ \hline
+            \texttt{min\_samples\_split} & 2 \\ \hline
+            \texttt{min\_samples\_leaf} & 1 \\ \hline
+            \texttt{class\_weight} & \texttt{balanced} \\ \hline
+            \multicolumn{2}{|l|}{\textbf{2. Chia theo \texttt{speaker\_id}}} \\ \hline
+            \texttt{criterion} & \texttt{gini} \\ \hline
+            \texttt{n\_estimators} & 100 \\ \hline
+            \texttt{max\_depth} & 50 \\ \hline
+            \texttt{max\_features} & 0.15 \\ \hline
+            \texttt{min\_samples\_split} & 2 \\ \hline
+            \texttt{min\_samples\_leaf} & 1 \\ \hline
+            \texttt{class\_weight} & \texttt{None} \\ \hline
+        \end{tabular}
     \end{columns}
-    \vspace{0.2cm}
-    \begin{block}{03 / Siêu tham số đã chọn}
-        \begin{columns}[T,onlytextwidth]
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Chia theo cảm xúc}\par
-                criterion=entropy; 200 cây; depth=25; max\_features=0.15; min split=2; min leaf=1; class weight=balanced.
-            \end{minipage}
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Chia theo speaker\_id}\par
-                criterion=gini; 100 cây; depth=50; max\_features=0.15; min split=2; min leaf=1; class weight=None.
-            \end{minipage}
-        \end{columns}
-    \end{block}
 \end{frame}
 
-\begin{frame}{Mô hình sử dụng}
-    \centering
-    {\Large\bfseries\color{ModelBlue} XGBoost\textsuperscript{[4]}\par}
-    \raggedright
-    \vspace{0.25cm}
+% Slide 2: XGBoost
+\begin{frame}{Mô hình sử dụng: XGBoost\textsuperscript{[4]}}
     \begin{columns}[T,onlytextwidth]
-        \column{0.485\textwidth}
-        \begin{block}{01 / Ý tưởng thuật toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Thuật toán boosting mở rộng ngoài nội dung chính của học phần. Các cây được thêm tuần tự để sửa lỗi trước đó, khác RF kết hợp nhiều cây độc lập.
-            \end{minipage}
-        \end{block}
-        \column{0.485\textwidth}
-        \begin{block}{02 / Trong bài toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Phân loại cảm xúc từ đặc trưng dạng bảng; so sánh trực tiếp với RF và cung cấp xác suất cho Soft Voting.
-            \end{minipage}
-        \end{block}
+        \column{0.44\textwidth}
+        \textbf{\color{ModelBlue}Ý tưởng thuật toán}
+        \vspace{0.15cm}
+        \begin{itemize}
+            \item Thuật toán Gradient Boosting mở rộng ngoài nội dung chính của học phần.
+            \item Các cây quyết định được xây dựng tuần tự; mỗi cây mới tập trung sửa phần dư lỗi của chuỗi cây trước đó.
+            \item Tích hợp điều chuẩn (regularization) giúp hạn chế quá khớp trên dữ liệu dạng bảng.
+        \end{itemize}
+
+        \column{0.53\textwidth}
+        \textbf{\color{ModelBlue}Siêu tham số đã chọn}
+        \vspace{0.12cm}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.15}
+        \begin{tabular}{|p{0.52\linewidth}|p{0.38\linewidth}|}
+            \hline
+            \textbf{Tham số} & \textbf{Giá trị} \\ \hline
+            \multicolumn{2}{|l|}{\textbf{1. Chia theo cảm xúc}} \\ \hline
+            \texttt{max\_depth} & 6 \\ \hline
+            \texttt{learning\_rate} & 0.1 \\ \hline
+            \texttt{n\_estimators} & 200 \\ \hline
+            \texttt{subsample} & 1.0 \\ \hline
+            \texttt{colsample\_bytree} & 0.8 \\ \hline
+            \multicolumn{2}{|l|}{\textbf{2. Chia theo \texttt{speaker\_id}}} \\ \hline
+            \texttt{max\_depth} & 5 \\ \hline
+            \texttt{learning\_rate} & 0.3 \\ \hline
+            \texttt{n\_estimators} & 200 \\ \hline
+            \texttt{subsample} & 0.9 \\ \hline
+            \texttt{colsample\_bytree} & 1.0 \\ \hline
+        \end{tabular}
     \end{columns}
-    \vspace{0.2cm}
-    \begin{block}{03 / Siêu tham số đã chọn}
-        \begin{columns}[T,onlytextwidth]
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Chia theo cảm xúc}\par
-                depth=6; learning rate=0.1; 200 cây; subsample=1.0; colsample\_bytree=0.8.
-            \end{minipage}
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Chia theo speaker\_id}\par
-                depth=5; learning rate=0.3; 200 cây; subsample=0.9; colsample\_bytree=1.0.
-            \end{minipage}
-        \end{columns}
-    \end{block}
 \end{frame}
 
-\begin{frame}{Mô hình sử dụng}
-    \centering
-    {\Large\bfseries\color{ModelBlue} Support Vector Machine (SVM)\par}
-    \raggedright
-    \vspace{0.25cm}
+% Slide 3: Support Vector Machine (SVM)
+\begin{frame}{Mô hình sử dụng: Support Vector Machine (SVM)}
     \begin{columns}[T,onlytextwidth]
-        \column{0.485\textwidth}
-        \begin{block}{01 / Ý tưởng thuật toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Tìm ranh giới phân loại có biên lớn nhất; kernel RBF giúp mô hình xử lý quan hệ phi tuyến giữa các đặc trưng.
-            \end{minipage}
-        \end{block}
-        \column{0.485\textwidth}
-        \begin{block}{02 / Trong bài toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Chuẩn hóa 355 đặc trưng âm học trước khi phân loại; xác suất đầu ra cũng được dùng trong Soft Voting.
-            \end{minipage}
-        \end{block}
+        \column{0.44\textwidth}
+        \textbf{\color{ModelBlue}Ý tưởng thuật toán}
+        \vspace{0.15cm}
+        \begin{itemize}
+            \item Tìm siêu phẳng phân tách các lớp sao cho lề (margin) đạt cực đại.
+            \item Với bài toán đa lớp, SVM được huấn luyện theo cơ chế OvO: phân loại nhị phân lần lượt để thu được các đường siêu phẳng khác nhau.
+            \item \textbf{Lưu ý tiền xử lý:} Bắt buộc chuẩn hóa đặc trưng bằng \texttt{StandardScaler} trước khi huấn luyện do SVM nhạy cảm với các chiều có giá trị lớn.
+        \end{itemize}
+
+        \column{0.53\textwidth}
+        \textbf{\color{ModelBlue}Siêu tham số đã chọn}
+        \vspace{0.12cm}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.22}
+        \begin{tabular}{|p{0.52\linewidth}|p{0.38\linewidth}|}
+            \hline
+            \textbf{Tham số} & \textbf{Giá trị} \\ \hline
+            \multicolumn{2}{|l|}{\textbf{1. Chia theo cảm xúc}} \\ \hline
+            \texttt{kernel} & \texttt{rbf} \\ \hline
+            \texttt{C} & 2 \\ \hline
+            \texttt{gamma} & \texttt{scale} \\ \hline
+            \texttt{class\_weight} & \texttt{None} \\ \hline
+            \multicolumn{2}{|l|}{\textbf{2. Chia theo \texttt{speaker\_id}}} \\ \hline
+            \texttt{kernel} & \texttt{rbf} \\ \hline
+            \texttt{C} & 2 \\ \hline
+            \texttt{gamma} & 0.005 \\ \hline
+            \texttt{class\_weight} & \texttt{None} \\ \hline
+        \end{tabular}
     \end{columns}
-    \vspace{0.2cm}
-    \begin{block}{03 / Siêu tham số đã chọn}
-        \begin{columns}[T,onlytextwidth]
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Chia theo cảm xúc}\par
-                RBF; $C=2$; gamma=scale; class weight=None; StandardScaler.
-            \end{minipage}
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Chia theo speaker\_id}\par
-                RBF; $C=2$; $\gamma=0.005$; class weight=None; StandardScaler.
-            \end{minipage}
-        \end{columns}
-    \end{block}
 \end{frame}
 
-\begin{frame}{Mô hình sử dụng}
-    \centering
-    {\Large\bfseries\color{ModelBlue} Soft Voting (SVM + XGBoost)\textsuperscript{[5]}\par}
-    \raggedright
-    \vspace{0.25cm}
+% Slide 4: Soft Voting
+\begin{frame}{Mô hình sử dụng: Soft Voting (SVM + XGBoost)\textsuperscript{[5]}}
     \begin{columns}[T,onlytextwidth]
-        \column{0.485\textwidth}
-        \begin{block}{01 / Ý tưởng thuật toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Kỹ thuật kết hợp mở rộng ngoài nội dung chính của học phần: trộn xác suất từ nhiều mô hình rồi chọn cảm xúc có điểm cao nhất.
-            \end{minipage}
-        \end{block}
-        \column{0.485\textwidth}
-        \begin{block}{02 / Trong bài toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Kết hợp xác suất của SVM-RBF và XGBoost; chọn trọng số phối hợp trên Validation.
-            \end{minipage}
-        \end{block}
+        \column{0.46\textwidth}
+        \small
+        \textit{Đánh giá model XGBoost với SVM qua ma trận nhầm lẫn cho thấy SVM cho kết quả cao nhất, XGB tuy thấp hơn nhưng ở \textit{Angry} với \textit{Sad} lại rất cao. Vì vậy kỳ vọng là kết hợp 2 model này lại nhằm cải tiến xác suất lựa chọn của SVM.}
+
+        \vspace{0.25cm}
+        \normalsize\textbf{\color{ModelBlue}Ý tưởng thuật toán}
+        \vspace{0.1cm}
+        \begin{itemize}
+            \item Kỹ thuật học tổ hợp mở rộng: tính trung bình có trọng số phân phối xác suất đầu ra (\texttt{predict\_proba}) từ các mô hình thành phần.
+            \item Chọn nhãn cảm xúc có tổng xác suất kết hợp cao nhất.
+        \end{itemize}
+
+        \column{0.50\textwidth}
+        \textbf{\color{ModelBlue}Cấu hình đã chọn}
+        \vspace{0.12cm}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.28}
+        \begin{tabular}{|p{0.48\linewidth}|p{0.44\linewidth}|}
+            \hline
+            \textbf{Thành phần} & \textbf{Giá trị} \\ \hline
+            Mô hình nền & SVM-RBF + XGBoost \\ \hline
+            Không gian dò trọng số & $w_{\text{SVM}} \in [0, 1]$, bước 0.1 \\ \hline
+            \multicolumn{2}{|l|}{\textbf{1. Chia theo cảm xúc}} \\ \hline
+            Trọng số SVM / XGB & 0.6 / 0.4 \\ \hline
+            \multicolumn{2}{|l|}{\textbf{2. Chia theo \texttt{speaker\_id}}} \\ \hline
+            Trọng số SVM / XGB & 0.7 / 0.3 \\ \hline
+        \end{tabular}
     \end{columns}
-    \vspace{0.2cm}
-    \begin{block}{03 / Cấu hình đã chọn}
-        \begin{columns}[T,onlytextwidth]
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Cặp mô hình nền}\par
-                SVM + XGBoost; cả hai tạo xác suất bằng \texttt{predict\_proba}. Siêu tham số nền được chọn riêng cho từng cách chia.
-            \end{minipage}
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Trọng số chọn trên Validation}\par
-                Emotion: SVM=0.6, XGBoost=0.4.\par
-                Speaker-ID: SVM=0.7, XGBoost=0.3.
-            \end{minipage}
-        \end{columns}
-    \end{block}
 \end{frame}
 
-\begin{frame}{Mô hình sử dụng}
-    \centering
-    {\Large\bfseries\color{ModelBlue} Stacking\textsuperscript{[6]}\par}
-    \raggedright
-    \vspace{0.25cm}
+% Slide 5: Stacking
+\begin{frame}{Mô hình sử dụng: Stacking\textsuperscript{[6]}}
     \begin{columns}[T,onlytextwidth]
-        \column{0.485\textwidth}
-        \begin{block}{01 / Ý tưởng thuật toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Kỹ thuật kết hợp mở rộng ngoài nội dung chính của học phần. Mô hình meta học từ dự đoán ngoài-fold của các mô hình nền.
-            \end{minipage}
-        \end{block}
-        \column{0.485\textwidth}
-        \begin{block}{02 / Trong bài toán}
-            \begin{minipage}[t][1.8cm][t]{\linewidth}
-                \small
-                Dùng như một phương pháp kết hợp khác Soft Voting; mô hình meta tổng hợp tín hiệu từ nhiều bộ phân loại cảm xúc.
-            \end{minipage}
-        \end{block}
+        \column{0.46\textwidth}
+        \textbf{\color{ModelBlue}Ý tưởng thuật toán}
+        \vspace{0.15cm}
+        \begin{itemize}
+            \item Kỹ thuật học tổ hợp 2 tầng mở rộng: sử dụng dự đoán xác suất ngoài-fold (OOF) của các mô hình nền làm đặc trưng đầu vào.
+            \item Huấn luyện một mô hình meta ở tầng 2 để tự động học cách kết hợp tối ưu giữa các mô hình nền.
+        \end{itemize}
+
+        \column{0.50\textwidth}
+        \textbf{\color{ModelBlue}Cấu hình đã chọn}
+        \vspace{0.12cm}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.28}
+        \begin{tabular}{|p{0.48\linewidth}|p{0.44\linewidth}|}
+            \hline
+            \textbf{Thành phần} & \textbf{Giá trị} \\ \hline
+            Mô hình nền (Tầng 1) & SVM-RBF + XGBoost \\ \hline
+            Tạo đặc trưng OOF & 5-fold (Stratified / Group) \\ \hline
+            Meta-model (Tầng 2) & Logistic Regression (\texttt{max\_iter=5000}) \\ \hline
+            \multicolumn{2}{|l|}{\textbf{1. Chia theo cảm xúc}} \\ \hline
+            Tham số \texttt{C} (meta) & 10.0 \\ \hline
+            \multicolumn{2}{|l|}{\textbf{2. Chia theo \texttt{speaker\_id}}} \\ \hline
+            Tham số \texttt{C} (meta) & 0.01 \\ \hline
+        \end{tabular}
     \end{columns}
-    \vspace{0.2cm}
-    \begin{block}{03 / Cấu hình đã chọn}
-        \begin{columns}[T,onlytextwidth]
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Mô hình nền}\par
-                Cặp SVM + XGBoost; dùng xác suất \texttt{predict\_proba} làm đầu vào cho mô hình meta.
-            \end{minipage}
-            \column{0.485\textwidth}
-            \begin{minipage}[t][1.45cm][t]{\linewidth}
-                \footnotesize\raggedright
-                {\color{ModelBlue}\bfseries Meta-model}\par
-                Logistic Regression, max\_iter=5000. C: Emotion=10.0; Speaker-ID=0.01. 5-fold OOF.
-            \end{minipage}
-        \end{columns}
-    \end{block}
 \end{frame}
 
-% Phần 2: Quy trình huấn luyện và đánh giá
+% Slide: Quá trình huấn luyện và đánh giá
 \section{Quá trình huấn luyện}
-
-\begin{frame}{Quy trình huấn luyện và kiểm thử}
-    \centering
+\begin{frame}{Quá trình huấn luyện và đánh giá}
     \small
-    \textit{Thực hiện độc lập cho từng cách chia: theo cảm xúc và theo speaker\_id.}
-
-    \vspace{0.35cm}
-    \begin{tikzpicture}[font=\small]
-        \path[fill=ModelPanel,rounded corners=8pt] (-6.1,-1.0) rectangle (6.1,1.0);
-        \node[modelbox,text width=1.95cm,minimum height=0.85cm] (train) at (-4.85,0) {\textbf{Train}\\Fit cấu hình};
-        \node[modeltree,text width=1.95cm,minimum height=0.85cm] (val) at (-2.425,0) {\textbf{Validation}\\Acc + Macro-F1};
-        \node[modelcombine,text width=1.95cm,minimum height=0.85cm] (select) at (0,0) {\textbf{Chọn}\\tham số};
-        \node[modeltree,text width=1.95cm,minimum height=0.85cm] (refit) at (2.425,0) {\textbf{Train + Val}\\Fit lại};
-        \node[modelbox,text width=1.95cm,minimum height=0.85cm] (test) at (4.85,0) {\textbf{Test}\\Đánh giá cuối};
-        \draw[modelarrow] (train.east) -- (val.west);
-        \draw[modelarrow] (val.east) -- (select.west);
-        \draw[modelarrow] (select.east) -- (refit.west);
-        \draw[modelarrow] (refit.east) -- (test.west);
-    \end{tikzpicture}
-
-    \vspace{0.3cm}
-    \begin{minipage}{0.88\textwidth}
-        \centering
-        \small Tham số chỉ được chọn bằng Validation; sau khi cố định cấu hình, gộp Train + Validation để fit mô hình cuối.
-        Test được giữ riêng đến bước đánh giá cuối, báo cáo Accuracy, Macro-F1 và ma trận nhầm lẫn.
-    \end{minipage}
-\end{frame}
-
-\begin{frame}{Siêu tham số mô hình đơn}
-    \centering
-    \small\textit{Cấu hình được chọn bằng cách so sánh Accuracy và Macro-F1 trên Validation.}
-
-    \vspace{0.12cm}
-    \begin{columns}[T,onlytextwidth]
-        \column{0.475\textwidth}
-        \begin{block}{Chia theo cảm xúc}
-            \begin{minipage}[t][4.8cm][t]{\linewidth}
-            \small
-            {\color{ModelBlue}\bfseries Random Forest}\par
-            \texttt{criterion=entropy}, cây $=200$, depth $=25$;\par
-            min split $=2$, min leaf $=1$, features $=0.15$;\par
-            class weight = balanced.\par\vspace{0.2cm}
-            {\color{ModelBlue}\bfseries SVM}\par
-            RBF, $C=2$, gamma = scale;\par
-            class weight = None; StandardScaler.\par\vspace{0.2cm}
-            {\color{ModelBlue}\bfseries XGBoost}\par
-            depth $=6$, learning rate $=0.1$, cây $=200$;\par
-            subsample $=1.0$, colsample $=0.8$.
-            \end{minipage}
-        \end{block}
-
-        \column{0.475\textwidth}
-        \begin{block}{Chia theo speaker\_id}
-            \begin{minipage}[t][4.8cm][t]{\linewidth}
-            \small
-            {\color{ModelBlue}\bfseries Random Forest}\par
-            \texttt{criterion=gini}, cây $=100$, depth $=50$;\par
-            min split $=2$, min leaf $=1$, features $=0.15$;\par
-            class weight = None.\par\vspace{0.2cm}
-            {\color{ModelBlue}\bfseries SVM}\par
-            RBF, $C=2$, $\gamma=0.005$;\par
-            class weight = None; StandardScaler.\par\vspace{0.2cm}
-            {\color{ModelBlue}\bfseries XGBoost}\par
-            depth $=5$, learning rate $=0.3$, cây $=200$;\par
-            subsample $=0.9$, colsample $=1.0$.
-            \end{minipage}
-        \end{block}
-    \end{columns}
-\end{frame}
-
-\begin{frame}{Soft Voting: chọn trọng số và kiểm thử}
-    \begin{columns}[T,onlytextwidth]
-        \column{0.48\textwidth}
-        \begin{minipage}[t][3.2cm][t]{\linewidth}
-            \small
-            {\color{ModelBlue}\bfseries Cặp mô hình nền}\par
-            SVM và XGBoost cùng tạo xác suất dự đoán. Siêu tham số của từng mô hình được chọn riêng theo Emotion-split hoặc Speaker-ID split như ở slide trước.
-        \end{minipage}
-        \column{0.48\textwidth}
-        \begin{minipage}[t][3.2cm][t]{\linewidth}
-            \small
-            {\color{ModelTeal}\bfseries Chọn trọng số trên Validation}\par
-            Dò trên Validation (seed 42): $w_{\rm SVM}$ từ 0 đến 1, bước 0.1; chọn theo Macro-F1 (hòa thì so Accuracy).\par
-            Emotion: SVM=0.6, XGBoost=0.4.\par
-            Speaker-ID: SVM=0.7, XGBoost=0.3.
-        \end{minipage}
-    \end{columns}
-
-    \vspace{0.15cm}
-    \begin{block}{Đánh giá cuối}
-        Cố định cấu hình và trọng số, huấn luyện lại trên Train + Validation; đánh giá riêng trên Test của CREMA-D, RAVDESS và TESS với 3 seed (42, 7, 205), báo cáo Accuracy và Macro-F1.
-    \end{block}
-
-    \vspace{-0.05cm}
-    \scriptsize\textit{Trọng số và cấu hình thành phần được cố định trước khi huấn luyện lại trên Train + Validation.}
-\end{frame}
-
-\begin{frame}{Stacking: quá trình huấn luyện}
-    \centering
-    \small\textit{Dò siêu tham số bằng Validation; huấn luyện lại tổ hợp bằng Train + Validation.}
+    \textbf{\color{ModelBlue}1. Quy trình thực hiện}
+    \vspace{0.1cm}
+    \begin{itemize}
+        \item \textbf{Huấn luyện \& tinh chỉnh:} Huấn luyện mô hình trên tập \texttt{Train}, sử dụng tập \texttt{Validation} để lựa chọn bộ siêu tham số (và trọng số tổ hợp) tốt nhất.
+        \item \textbf{Huấn luyện lại \& kiểm thử:} Gộp \texttt{Train + Validation} để huấn luyện lại mô hình cuối với cấu hình đã chọn, sau đó đánh giá độc lập trên từng tập \texttt{Test} (CREMA-D, RAVDESS, TESS) qua 3 seed (\texttt{42, 7, 205}).
+    \end{itemize}
 
     \vspace{0.25cm}
-    \begin{columns}[T,onlytextwidth]
-        \column{0.48\textwidth}
-        \begin{block}{Quy trình}
-            \small
-            \textbf{Train:} huấn luyện SVM và XGBoost; tạo xác suất ngoài-fold bằng 5-fold.\par
-            \vspace{0.12cm}
-            \textbf{Validation (seed 42):} dò $C$ theo Macro-F1 (hòa thì so Accuracy); chọn riêng theo từng cách chia.\par
-            \vspace{0.12cm}
-            \textbf{Sau khi chọn:} gộp Train + Validation; tạo OOF mới và fit meta-model.\par
-            \vspace{0.12cm}
-            \textbf{Test:} đánh giá riêng trên CREMA-D, RAVDESS, TESS với 3 seed.
-        \end{block}
-
-        \column{0.48\textwidth}
-        \begin{block}{Cấu hình Stacking}
-            \scriptsize
-            \renewcommand{\arraystretch}{1.35}
-            \setlength{\tabcolsep}{4pt}
-            \begin{tabular}{|p{0.28\linewidth}|p{0.62\linewidth}|}
-                \hline
-                \textbf{Thành phần} & \textbf{Giá trị} \\ \hline
-                Mô hình nền & SVM + XGBoost; xác suất \texttt{predict\_proba} \\ \hline
-                Meta-model & Logistic Regression; \texttt{max\_iter=5000}; class weight=None \\ \hline
-                $C$ của meta & Grid [0.01, 0.1, 1, 10]; Emotion=10; Speaker-ID=0.01 \\ \hline
-                Tạo OOF & Emotion: StratifiedKFold; Speaker-ID: StratifiedGroupKFold; 5-fold \\ \hline
-            \end{tabular}
-        \end{block}
-    \end{columns}
-
+    \textbf{\color{ModelBlue}2. Các độ đo đánh giá (Metrics)}
+    \vspace{0.1cm}
+    \begin{itemize}
+        \item \textbf{Accuracy (Acc):} Tỉ lệ số mẫu dự đoán đúng trên tổng số mẫu kiểm thử, phản ánh độ chính xác tổng thể ($\text{Acc} = \frac{\text{Số mẫu dự đoán đúng}}{\text{Tổng số mẫu}}$).
+        \item \textbf{Macro-F1:} Trung bình cộng không trọng số của $F_1$ trên cả $C = 6$ lớp cảm xúc ($\text{Macro-F1} = \frac{1}{C} \sum_{i=1}^{C} F_{1,i}$), giúp đánh giá công bằng hiệu năng giữa các lớp (kể cả lớp ít mẫu như \textit{Neutral}).
+    \end{itemize}
 \end{frame}
 
-% Slide 17: Kết quả thực nghiệm
+% Slide 18: Kết quả thực nghiệm
 \section{Kết quả thực nghiệm}
 \begin{frame}{Kết quả thực nghiệm}
     \centering
@@ -575,7 +427,7 @@
     \begin{tabular}{|l|c|c|c|c|c|c|}
         \hline
         \multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{2}{c|}{\textbf{CREMA-D}} & \multicolumn{2}{c|}{\textbf{RAVDESS}} & \multicolumn{2}{c|}{\textbf{TESS}} \\ \cline{2-7} 
-         & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} \\ \hline
+         & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} \\ \hline
         Random Forest & 0.5686 $\pm$ 0.0079 & 0.5556 $\pm$ 0.0084 & 0.7271 $\pm$ 0.0078 & 0.7293 $\pm$ 0.0078 & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
         SVM           & 0.6188 $\pm$ 0.0000 & 0.6151 $\pm$ 0.0000 & 0.7688 $\pm$ 0.0000 & 0.7698 $\pm$ 0.0000 & \underline{0.9944 $\pm$ 0.0000} & \underline{0.9945 $\pm$ 0.0000} \\ \hline
         XGBoost       & 0.6072 $\pm$ 0.0019 & 0.6010 $\pm$ 0.0024 & 0.7438 $\pm$ 0.0102 & 0.7484 $\pm$ 0.0121 & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
@@ -591,7 +443,7 @@
     \begin{tabular}{|l|c|c|c|c|c|c|}
         \hline
         \multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{2}{c|}{\textbf{CREMA-D}} & \multicolumn{2}{c|}{\textbf{RAVDESS}} & \multicolumn{2}{c|}{\textbf{TESS}} \\ \cline{2-7} 
-         & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} & \textbf{Acc} & \textbf{F1} \\ \hline
+         & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} \\ \hline
         Random Forest & 0.5733 $\pm$ 0.0040 & 0.5670 $\pm$ 0.0048 & 0.5253 $\pm$ 0.0143 & 0.5222 $\pm$ 0.0105 & 0.3114 $\pm$ 0.0128 & 0.2281 $\pm$ 0.0198 \\ \hline
         SVM           & 0.6311 $\pm$ 0.0000 & 0.6331 $\pm$ 0.0000 & 0.6439 $\pm$ 0.0000 & 0.6502 $\pm$ 0.0000 & \textbf{0.6175 $\pm$ 0.0000} & \textbf{0.5746 $\pm$ 0.0000} \\ \hline
         XGBoost       & 0.6164 $\pm$ 0.0050 & 0.6180 $\pm$ 0.0050 & 0.6263 $\pm$ 0.0156 & 0.6240 $\pm$ 0.0209 & 0.3683 $\pm$ 0.0088 & 0.3010 $\pm$ 0.0116 \\ \hline
@@ -604,4 +456,22 @@
     \scriptsize\textit{*Các giá trị \textbf{in đậm} là giá trị cao nhất, giá trị \underline{gạch chân} là giá trị cao thứ 2 ở trong bảng.}
 \end{frame}
 
+% Slide 19: Đánh giá định lượng
+\begin{frame}{Đánh giá định lượng}
+    \small
+    \setlength{\itemsep}{4pt}
+    \begin{itemize}
+        \item \textbf{Hiệu quả của mô hình kết hợp:} \textbf{Soft Voting} và \underline{Stacking} lần lượt giữ vị trí cao nhất và cao nhì trên hầu hết các bộ dữ liệu ở cả 2 cách chia; riêng trên tập \textbf{TESS} chia theo \texttt{speaker\_id}, Soft Voting đạt hạng nhì (Acc: \underline{0.4389}, Macro-F1: \underline{0.3838}) sau SVM. {\color{red}\textit{Điều này cho thấy việc kết hợp SVM với XGBoost thực sự mang lại hiệu quả vượt trội trong bài toán phân loại cảm xúc đa miền này.}}
+
+        \item \textbf{So sánh trong nhóm 3 mô hình đơn lẻ:} \textbf{SVM} đạt hiệu năng cao nhất trên hầu hết các kịch bản:
+        \begin{itemize}
+            \footnotesize
+            \setlength{\itemsep}{2pt}
+            \item \textit{Chia theo cảm xúc:} CREMA-D (Acc: 0.6188, Macro-F1: 0.6151), RAVDESS (Acc: 0.7688, Macro-F1: 0.7698), TESS (Acc: \underline{0.9944}, Macro-F1: \underline{0.9945}).
+            \item \textit{Chia theo \texttt{speaker\_id}:} CREMA-D (Acc: 0.6311, Macro-F1: 0.6331), RAVDESS (Acc: 0.6439, Macro-F1: 0.6502), TESS (Acc: \textbf{0.6175}, Macro-F1: \textbf{0.5746}).
+        \end{itemize}
+
+        \item \textbf{Hiện tượng độ lệch chuẩn $\text{std} = 0$ ở SVM:} Do thuật toán SVM tìm nghiệm tối ưu toàn cục thông qua bài toán quy hoạch lồi (Quadratic Programming) xác định (deterministic) trên toàn bộ tập dữ liệu và tất cả 355 đặc trưng, không sử dụng cơ chế lấy mẫu ngẫu nhiên (subsampling) hay chọn tập con đặc trưng như Random Forest và XGBoost, nên kết quả hoàn toàn bất biến khi thay đổi \texttt{random\_seed}.
+    \end{itemize}
+\end{frame}
 \end{document}

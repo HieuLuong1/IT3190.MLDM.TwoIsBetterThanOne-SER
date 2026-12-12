@@ -1,7 +1,414 @@
-\documentclass{article}
+\documentclass[a4paper,12pt]{report}
 \usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
 \usepackage[vietnamese]{babel}
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2cm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath, amssymb}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdftitle={Two is Better Than One - Báo cáo học phần IT3190},
+    pdfauthor={Nhóm 24}
+}
+
+\graphicspath{{figures/}{Hinhve/}{/mnt/c/Users/ThinkPad/Downloads/IT3190.MLDM.Customer-Clustering/Hinhve/}}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{3pt}
+\emergencystretch=3em
+
+% Định dạng tiêu đề Chương 2 dòng cân đối, không bị gãy chữ
+\titleformat{\chapter}[display]
+  {\centering\bfseries}
+  {\large CHƯƠNG \thechapter}
+  {4pt}
+  {\Large}
+\titlespacing*{\chapter}{0pt}{-20pt}{18pt}
+
+% Định dạng Section và Subsection gọn gàng
+\titleformat{\section}{\bfseries\large}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
-Xin chào! Đã biên dịch thành công LaTeX trên VS Code và WSL.
+
+% ==============================================================================
+% TRANG BÌA
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        {\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\
+        {\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[2cm]
+
+        {\Large\bfseries BÁO CÁO BÀI TẬP LỚN}\\
+        {\large Học phần: Nhập môn Học máy và Khai phá dữ liệu (IT3190)}\\[1.2cm]
+
+        {\huge\bfseries TWO IS BETTER THAN ONE}\\
+        \vspace{0.35cm}
+        {\Large\bfseries Thí nghiệm học đa miền giữa các mô hình học máy\\ trên bài toán phân loại cảm xúc từ giọng nói}\\[1.5cm]
+
+        \begin{tabular}{ll}
+            \textbf{Nhóm thực hiện:} & Nhóm 24 -- Mã lớp: 171145 \\[0.25cm]
+            \textbf{Giảng viên hướng dẫn:} & TS. Nguyễn Kiêm Hiếu \\[0.25cm]
+            \textbf{Khoa:} & Khoa học máy tính
+        \end{tabular}\\[1.5cm]
+
+        \textbf{Bảng phân công nhiệm vụ thành viên}\\[0.3cm]
+        \renewcommand{\arraystretch}{1.25}
+        \small
+        \begin{tabularx}{\textwidth}{|l|c|Y|}
+            \hline
+            \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ chính} \\ \hline
+            Lương Quý Hiếu     & 20235711      & Phát biểu bài toán, tiền xử lý dữ liệu trên librosa, huấn luyện mô hình SVM, RF, Soft Voting, làm slide và báo cáo \\ \hline
+            Trần Minh Hiển     & 20235706      & Tiền xử lý dữ liệu trên openSmile, trích xuất đặc trưng, huấn luyện mô hình SVM, RF và đóng gói ứng dụng \\ \hline
+            Nguyễn Tuấn Anh    & 20235650      & Lựa chọn độ đo đánh giá, huấn luyện mô hình XGBoost, SVM, RF và thiết kế slide \\ \hline
+            Đặng Kim Ngân      & 20225751      & Huấn luyện mô hình Soft Voting, Stacking, phân tích lỗi và viết báo cáo \\ \hline
+            Nguyễn Xuân Hưng   & 20235742      & Huấn luyện mô hình RF, Soft Voting, Stacking và hoàn thiện báo cáo \\ \hline
+        \end{tabularx}
+
+        \vfill
+        {\bfseries HÀ NỘI, 12/2026}
+    \end{center}
+\end{titlepage}
+
+% ==============================================================================
+% MỤC LỤC, DANH MỤC HÌNH VẼ & BẢNG BIỂU
+% ==============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+\pagenumbering{arabic}
+
+% ==============================================================================
+% CHƯƠNG 1: GIỚI THIỆU ĐỀ TÀI
+% ==============================================================================
+\chapter{GIỚI THIỆU ĐỀ TÀI}
+
+\section{Đặt vấn đề và mục tiêu}
+Bài toán \textbf{Phân loại cảm xúc từ giọng nói (Speech Emotion Recognition -- SER)} đặt mục tiêu nhận diện tự động trạng thái cảm xúc của người nói từ tín hiệu âm thanh lời nói. Trong nghiên cứu này, hệ thống tập trung phân loại \textbf{6 trạng thái cảm xúc cơ bản}: Giận dữ (\textit{Angry}), Ghê tởm (\textit{Disgust}), Sợ hãi (\textit{Fear}), Vui vẻ/Hạnh phúc (\textit{Happy}), Trung tính (\textit{Neutral}) và Buồn bã (\textit{Sad}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{{flowio.drawio}.png}
+    \caption{Sơ đồ luồng xử lý tổng quan của bài toán phân loại cảm xúc từ giọng nói}
+    \label{fig:flow_ser}
+\end{figure}
+
+\section{Các thách thức chính}
+Việc xây dựng một mô hình nhận dạng cảm xúc hoạt động ổn định trên nhiều nguồn dữ liệu khác nhau đối mặt với hai nhóm thách thức cốt lõi:
+\begin{itemize}
+    \item \textbf{Đặc thù bài toán nhận dạng cảm xúc:} Tín hiệu âm học mang sắc thái cảm xúc chịu ảnh hưởng mạnh bởi đặc điểm sinh lý và âm sắc tự nhiên của từng cá nhân như \textbf{giới tính, độ tuổi}, cũng như \textbf{mức độ bộc lộ cảm xúc} của từng diễn viên khi thu âm.
+    \item \textbf{Đặc thù bài toán học đa miền (Multi-Domain):} Các bộ dữ liệu thu thập từ nhiều phòng thí nghiệm khác nhau có sự chênh lệch lớn về điều kiện thu âm, thiết bị ghi âm, mức nhiễu nền, tần số lấy mẫu và định dạng lưu trữ tệp âm thanh (domain shift).
+\end{itemize}
+
+\section{Đóng góp chính của nhóm}
+Trong phạm vi bài tập lớn học phần, nhóm thực hiện ba đóng góp chính sau:
+\begin{enumerate}
+    \item \textbf{Xây dựng bộ dữ liệu dạng bảng đa miền (Multi-Domain Tabular Dataset):} Tổng hợp và chuẩn hóa nhãn từ 3 nguồn dữ liệu chuẩn (CREMA-D, RAVDESS, TESS) cho bài toán 6 cảm xúc; trích xuất hệ thống gồm \textbf{355 đặc trưng} âm học và phổ phục vụ các mô hình học máy truyền thống.
+    \item \textbf{Hệ thống thực nghiệm đối chiếu các mô hình học máy:} Tinh chỉnh siêu tham số và lập bảng so sánh chi tiết hiệu năng giữa các mô hình đơn lẻ (\textbf{Random Forest, SVM, XGBoost}) và các phương pháp học tổ hợp (\textbf{Soft Voting, Stacking}) trên từng miền dữ liệu thông qua hai độ đo \textbf{Accuracy} và \textbf{Macro-F1}, kết hợp phân tích ma trận nhầm lẫn.
+    \item \textbf{Xây dựng ứng dụng minh họa:} Đóng gói sản phẩm thành ứng dụng có giao diện trực quan cho phép người dùng tải lên hoặc ghi âm giọng nói để dự đoán trạng thái cảm xúc theo thời gian thực.
+\end{enumerate}
+
+% ==============================================================================
+% CHƯƠNG 2: DỮ LIỆU VÀ CHIẾN LƯỢC PHÂN CHIA
+% ==============================================================================
+\chapter{DỮ LIỆU VÀ CHIẾN LƯỢC PHÂN CHIA}
+
+\section{Tổng quan các bộ dữ liệu sử dụng}
+Nghiên cứu sử dụng ba bộ dữ liệu âm thanh cảm xúc phổ biến nhằm đánh giá khả năng khái quát hóa đa miền của các mô hình, được tổng hợp chi tiết trong Bảng~\ref{tab:datasets}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp đặc điểm các bộ dữ liệu âm thanh cảm xúc sử dụng trong thực nghiệm}
+    \label{tab:datasets}
+    \renewcommand{\arraystretch}{1.35}
+    \small
+    \begin{tabularx}{\textwidth}{|L{2.5cm}|Y|Y|}
+        \hline
+        \textbf{Bộ dữ liệu} & \textbf{Đặc trưng chính} & \textbf{Cách thu thập và nội dung} \\ \hline
+        \textbf{TESS} \cite{tess} &
+        2 diễn viên nữ; 7 cảm xúc (\textit{anger, disgust, fear, happy, neutral, pleasant surprise, sad}); 2.800 tệp âm thanh. &
+        Hai diễn viên nữ ở hai nhóm tuổi đọc 200 cụm từ có cấu trúc cố định với từng sắc thái cảm xúc mục tiêu. \\ \hline
+        \textbf{CREMA-D} \cite{cremad} &
+        91 diễn viên; 7.442 clip; 6 cảm xúc (\textit{angry, disgust, fear, happy, neutral, sad}) với nhiều mức độ biểu đạt. &
+        48 nam và 43 nữ đọc 12 câu mẫu theo 4 cường độ biểu cảm (\textit{low, medium, high, unspecified}). \\ \hline
+        \textbf{RAVDESS} \cite{ravdess} &
+        24 diễn viên (12 nam, 12 nữ); 1.440 clip giọng nói; 8 trạng thái cảm xúc. &
+        Các diễn viên chuyên nghiệp đọc hai câu mẫu ở hai mức cường độ biểu đạt (bình thường và mạnh). \\ \hline
+    \end{tabularx}
+\end{table}
+
+\section{Tiền xử lý và trích xuất đặc trưng}
+Để đồng nhất đầu vào giữa ba nguồn dữ liệu có định dạng và điều kiện thu âm khác nhau, quy trình tiền xử lý được thực hiện qua các bước:
+\begin{itemize}
+    \item \textbf{Đồng bộ nhãn cảm xúc:} Lọc bỏ các nhãn không thuộc tập chung (như \textit{pleasant surprise} trong TESS hoặc \textit{calm, surprised} trong RAVDESS) để giữ lại đúng \textbf{6 lớp cảm xúc cơ bản}: \textit{Angry, Disgust, Fear, Happy, Neutral, Sad}.
+    \item \textbf{Trích xuất đặc trưng âm học:} Sử dụng thư viện \texttt{librosa} và bộ công cụ \texttt{openSMILE} để trích xuất vector đặc trưng dạng bảng gồm \textbf{355 chiều} cho mỗi tệp âm thanh, bao gồm các hệ số MFCC cùng đạo hàm bậc nhất/bậc hai, thống kê năng lượng (RMS), cao độ cơ bản ($F_0$), độ rộng phổ, tốc độ nói và tỉ lệ khoảng lặng.
+\end{itemize}
+
+\section{Chiến lược phân chia dữ liệu}
+Để đánh giá toàn diện cả khả năng học phân bố cảm xúc lẫn khả năng thích nghi với người nói hoàn toàn mới (speaker-independent), dữ liệu được chia theo hai kịch bản độc lập với tỉ lệ mục tiêu \textbf{70\% Train / 15\% Validation / 15\% Test}:
+
+\subsection{Kịch bản 1: Chia phân tầng theo cảm xúc}
+Các mẫu âm thanh được chia ngẫu nhiên có phân tầng (stratified) dựa trên nhãn cảm xúc trong từng bộ dữ liệu, đảm bảo phân phối lớp đồng đều giữa ba tập huấn luyện, kiểm định và kiểm thử (Bảng~\ref{tab:split_emotion}).
+
+\begin{table}[H]
+    \centering
+    \caption{Phân bố số lượng mẫu theo kịch bản chia phân tầng cảm xúc (70/15/15)}
+    \label{tab:split_emotion}
+    \renewcommand{\arraystretch}{1.2}
+    \small
+    \begin{tabular}{|l|r|r|r|r|r|r|r|r|r|}
+        \hline
+        \multirow{2}{*}{\textbf{Cảm xúc}} & \multicolumn{3}{c|}{\textbf{CREMA-D}} & \multicolumn{3}{c|}{\textbf{RAVDESS}} & \multicolumn{3}{c|}{\textbf{TESS}} \\ \cline{2-10}
+        & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} \\ \hline
+        Angry   & 890 & 190 & 191 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Disgust & 890 & 191 & 190 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Fear    & 890 & 191 & 190 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Happy   & 890 & 191 & 190 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        Neutral & 761 & 163 & 163 & 67  & 14 & 15 & 280 & 60 & 60 \\ \hline
+        Sad     & 889 & 190 & 191 & 134 & 29 & 29 & 280 & 60 & 60 \\ \hline
+        \textbf{Tổng} & \textbf{5.210} & \textbf{1.116} & \textbf{1.115} & \textbf{737} & \textbf{159} & \textbf{160} & \textbf{1.680} & \textbf{360} & \textbf{360} \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Kịch bản 2: Chia độc lập theo người nói (\texttt{speaker\_id})}
+Mỗi diễn viên (\texttt{speaker\_id}) chỉ xuất hiện duy nhất trong một tập (\texttt{Train}, \texttt{Validation} hoặc \texttt{Test}) nhằm loại bỏ hoàn toàn hiện tượng rò rỉ đặc trưng giọng nói cá nhân (Bảng~\ref{tab:split_speaker}). Lưu ý rằng bộ dữ liệu \textbf{TESS} chỉ có 2 diễn viên nên để đảm bảo tách biệt hoàn toàn người nói giữa huấn luyện và kiểm thử, một diễn viên được đưa vào tập \texttt{Train} (1.200 mẫu) và diễn viên còn lại được đưa vào tập \texttt{Test} (1.200 mẫu), không có tập \texttt{Validation} riêng cho TESS.
+
+\begin{table}[H]
+    \centering
+    \caption{Phân bố số lượng mẫu theo kịch bản chia độc lập người nói (\texttt{speaker\_id})}
+    \label{tab:split_speaker}
+    \renewcommand{\arraystretch}{1.2}
+    \small
+    \begin{tabular}{|l|r|r|r|r|r|r|r|r|r|}
+        \hline
+        \multirow{2}{*}{\textbf{Cảm xúc}} & \multicolumn{3}{c|}{\textbf{CREMA-D}} & \multicolumn{3}{c|}{\textbf{RAVDESS}} & \multicolumn{3}{c|}{\textbf{TESS}} \\ \cline{2-10}
+        & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Train} & \textbf{Val.} & \textbf{Test} \\ \hline
+        Angry   & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Disgust & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Fear    & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Happy   & 893 & 196 & 182 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        Neutral & 764 & 168 & 155 & 68  & 16 & 12 & 200 & 0 & 200 \\ \hline
+        Sad     & 893 & 196 & 181 & 136 & 32 & 24 & 200 & 0 & 200 \\ \hline
+        \textbf{Tổng} & \textbf{5.229} & \textbf{1.148} & \textbf{1.064} & \textbf{748} & \textbf{176} & \textbf{132} & \textbf{1.200} & \textbf{0} & \textbf{1.200} \\ \hline
+    \end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHƯƠNG 3: MÔ HÌNH SỬ DỤNG VÀ QUY TRÌNH HUẤN LUYỆN
+% ==============================================================================
+\chapter[MÔ HÌNH SỬ DỤNG VÀ QUY TRÌNH HUẤN LUYỆN]{MÔ HÌNH SỬ DỤNG VÀ \\QUY TRÌNH HUẤN LUYỆN}
+
+\section{Các mô hình học máy đơn lẻ}
+Nhóm triển khai và đối chiếu ba mô hình phân loại tiêu biểu trên dữ liệu dạng bảng 355 chiều, với bộ siêu tham số tối ưu cho từng kịch bản chia dữ liệu được tổng hợp tại Bảng~\ref{tab:hp_single}:
+\begin{itemize}
+    \item \textbf{Random Forest (RF):} Kết hợp nhiều cây quyết định độc lập theo cơ chế Bagging. Mỗi cây được huấn luyện trên một tập mẫu con lấy có hoàn lại (bootstrap) cùng một tập đặc trưng con chọn ngẫu nhiên tại mỗi nút phân chia; nhãn dự đoán cuối cùng quyết định theo đa số phiếu bầu.
+    \item \textbf{XGBoost \cite{xgboost}:} Thuật toán Gradient Boosting mở rộng ngoài nội dung cơ bản của học phần. Khác với Random Forest xây dựng các cây độc lập, XGBoost thêm các cây quyết định tuần tự để sửa phần dư lỗi của chuỗi cây trước đó, đồng thời tích hợp điều chuẩn giúp hạn chế quá khớp.
+    \item \textbf{Support Vector Machine (SVM):} Tìm kiếm siêu phẳng phân tách các lớp sao cho khoảng cách lề (margin) tới các điểm dữ liệu gần nhất đạt cực đại. Với bài toán đa lớp gồm 6 cảm xúc, SVM được huấn luyện theo cơ chế một-đối-một (\textit{One-vs-One} -- OvO). \textbf{Lưu ý tiền xử lý:} Dữ liệu đầu vào bắt buộc được chuẩn hóa bằng \texttt{StandardScaler} trước khi huấn luyện do nhân RBF của SVM rất nhạy cảm với các đặc trưng có biên độ giá trị lớn.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp bộ siêu tham số đã lựa chọn cho 3 mô hình học máy đơn lẻ}
+    \label{tab:hp_single}
+    \renewcommand{\arraystretch}{1.22}
+    \small
+    \begin{tabular}{|l|l|c|c|}
+        \hline
+        \textbf{Mô hình} & \textbf{Siêu tham số} & \textbf{Chia theo cảm xúc} & \textbf{Chia theo \texttt{speaker\_id}} \\ \hline
+        \multirow{7}{*}{\textbf{Random Forest}} 
+            & \texttt{criterion} & \texttt{entropy} & \texttt{gini} \\ \cline{2-4}
+            & \texttt{n\_estimators} & 200 & 100 \\ \cline{2-4}
+            & \texttt{max\_depth} & 25 & 50 \\ \cline{2-4}
+            & \texttt{max\_features} & 0.15 & 0.15 \\ \cline{2-4}
+            & \texttt{min\_samples\_split} & 2 & 2 \\ \cline{2-4}
+            & \texttt{min\_samples\_leaf} & 1 & 1 \\ \cline{2-4}
+            & \texttt{class\_weight} & \texttt{balanced} & \texttt{None} \\ \hline
+        \multirow{5}{*}{\textbf{XGBoost}} 
+            & \texttt{max\_depth} & 6 & 5 \\ \cline{2-4}
+            & \texttt{learning\_rate} & 0.1 & 0.3 \\ \cline{2-4}
+            & \texttt{n\_estimators} & 200 & 200 \\ \cline{2-4}
+            & \texttt{subsample} & 1.0 & 0.9 \\ \cline{2-4}
+            & \texttt{colsample\_bytree} & 0.8 & 1.0 \\ \hline
+        \multirow{4}{*}{\textbf{SVM}} 
+            & \texttt{kernel} & \texttt{rbf} & \texttt{rbf} \\ \cline{2-4}
+            & \texttt{C} & 2 & 2 \\ \cline{2-4}
+            & \texttt{gamma} & \texttt{scale} & 0.005 \\ \cline{2-4}
+            & \texttt{class\_weight} & \texttt{None} & \texttt{None} \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Các phương pháp học tổ hợp (Ensemble)}
+Qua đánh giá đối chiếu ma trận nhầm lẫn giữa hai mô hình đơn lẻ là XGBoost và SVM, nhóm nhận thấy SVM đạt hiệu năng tổng thể cao nhất, trong khi XGBoost tuy có điểm số chung thấp hơn nhưng lại nhận diện rất chính xác hai nhãn cảm xúc \textit{Angry} và \textit{Sad}. Vì vậy, kỳ vọng đặt ra là kết hợp hai mô hình này nhằm bổ trợ và cải thiện phân phối xác suất dự đoán của SVM thông qua hai kiến trúc tổ hợp (Bảng~\ref{tab:hp_ensemble}):
+\begin{itemize}
+    \item \textbf{Soft Voting (SVM + XGBoost) \cite{softvoting}:} Tính trung bình cộng có trọng số các vector phân phối xác suất đầu ra (\texttt{predict\_proba}) từ SVM-RBF và XGBoost, sau đó chọn nhãn cảm xúc có tổng xác suất kết hợp cao nhất.
+    \item \textbf{Stacking \cite{stacking}:} Kỹ thuật học tổ hợp hai tầng. Ở tầng 1, cặp mô hình nền (SVM-RBF và XGBoost) tạo ra các dự đoán xác suất ngoài-fold (\textit{Out-of-Fold} -- OOF) qua kiểm định chéo 5-fold (\texttt{StratifiedKFold} cho kịch bản chia theo cảm xúc và \texttt{StratifiedGroupKFold} cho kịch bản chia theo \texttt{speaker\_id}). Ở tầng 2, mô hình meta sử dụng Logistic Regression (\texttt{max\_iter=5000}) được huấn luyện trên tập đặc trưng OOF để học cách tổng hợp tối ưu kết quả.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Cấu hình tham số của các mô hình học tổ hợp (Soft Voting và Stacking)}
+    \label{tab:hp_ensemble}
+    \renewcommand{\arraystretch}{1.22}
+    \small
+    \begin{tabular}{|l|l|c|c|}
+        \hline
+        \textbf{Mô hình} & \textbf{Thành phần cấu hình} & \textbf{Chia theo cảm xúc} & \textbf{Chia theo \texttt{speaker\_id}} \\ \hline
+        \multirow{3}{*}{\textbf{Soft Voting}} 
+            & Mô hình nền & \multicolumn{2}{c|}{SVM-RBF + XGBoost} \\ \cline{2-4}
+            & Không gian dò trọng số & \multicolumn{2}{c|}{$w_{\text{SVM}} \in [0, 1]$, bước nhảy $0.1$} \\ \cline{2-4}
+            & Trọng số tối ưu ($w_{\text{SVM}}$ / $w_{\text{XGB}}$) & 0.6 / 0.4 & 0.7 / 0.3 \\ \hline
+        \multirow{4}{*}{\textbf{Stacking}} 
+            & Mô hình nền (Tầng 1) & \multicolumn{2}{c|}{SVM-RBF + XGBoost} \\ \cline{2-4}
+            & Cơ chế tạo đặc trưng OOF & 5-fold StratifiedKFold & 5-fold StratifiedGroupKFold \\ \cline{2-4}
+            & Meta-model (Tầng 2) & \multicolumn{2}{c|}{Logistic Regression (\texttt{max\_iter=5000})} \\ \cline{2-4}
+            & Tham số điều chuẩn \texttt{C} (meta) & 10.0 & 0.01 \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Quy trình huấn luyện và các độ đo đánh giá}
+Toàn bộ quá trình huấn luyện và đánh giá được thực hiện nhất quán và độc lập cho từng chiến lược phân chia dữ liệu theo hai giai đoạn:
+\begin{enumerate}
+    \item \textbf{Huấn luyện và tinh chỉnh siêu tham số:} Sử dụng tập \texttt{Train} để huấn luyện các mô hình ứng viên và đánh giá trên tập \texttt{Validation} nhằm lựa chọn bộ siêu tham số (cũng như trọng số tổ hợp) tối ưu nhất.
+    \item \textbf{Huấn luyện lại và kiểm thử độc lập:} Gộp hai tập \texttt{Train + Validation} để huấn luyện lại mô hình cuối cùng trên cấu hình đã chọn, sau đó đánh giá độc lập trên từng tập \texttt{Test} của CREMA-D, RAVDESS và TESS qua 3 hạt giống ngẫu nhiên (\texttt{random\_seed} $\in \{42, 7, 205\}$).
+\end{enumerate}
+
+Hai độ đo chính được sử dụng để đánh giá hiệu năng gồm:
+\begin{itemize}
+    \item \textbf{Accuracy (Acc):} Tỉ lệ số mẫu dự đoán đúng nhãn trên tổng số mẫu kiểm thử:
+    \begin{equation}
+        \text{Accuracy} = \frac{\text{Số mẫu dự đoán đúng}}{\text{Tổng số mẫu}}
+    \end{equation}
+    \item \textbf{Macro-F1:} Trung bình cộng không trọng số của điểm $F_1$ trên tất cả $C = 6$ lớp cảm xúc, giúp đánh giá công bằng hiệu năng ngay cả ở các lớp ít mẫu hơn (như \textit{Neutral}):
+    \begin{equation}
+        \text{Macro-F1} = \frac{1}{C} \sum_{i=1}^{C} F_{1,i}
+    \end{equation}
+\end{itemize}
+
+% ==============================================================================
+% CHƯƠNG 4: KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ
+% ==============================================================================
+\chapter{KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+
+\section{Kết quả thực nghiệm định lượng}
+Bảng~\ref{tab:results_all} trình bày chi tiết giá trị trung bình và độ lệch chuẩn của hai độ đo Accuracy và Macro-F1 qua 3 lần chạy với các seed khác nhau trên cả hai kịch bản phân chia dữ liệu. Trong bảng, các giá trị \textbf{in đậm} thể hiện kết quả cao nhất và các giá trị \underline{gạch chân} thể hiện kết quả cao thứ hai trên từng cột đánh giá.
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả thực nghiệm của các mô hình trên ba miền dữ liệu (trung bình $\pm$ độ lệch chuẩn qua 3 seed)}
+    \label{tab:results_all}
+    \renewcommand{\arraystretch}{1.25}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+        \hline
+        \multicolumn{7}{|c|}{\textbf{1. Kịch bản chia phân tầng theo cảm xúc}} \\ \hline
+        \multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{2}{c|}{\textbf{CREMA-D}} & \multicolumn{2}{c|}{\textbf{RAVDESS}} & \multicolumn{2}{c|}{\textbf{TESS}} \\ \cline{2-7} 
+         & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} \\ \hline
+        Random Forest & 0.5686 $\pm$ 0.0079 & 0.5556 $\pm$ 0.0084 & 0.7271 $\pm$ 0.0078 & 0.7293 $\pm$ 0.0078 & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
+        SVM           & 0.6188 $\pm$ 0.0000 & 0.6151 $\pm$ 0.0000 & 0.7688 $\pm$ 0.0000 & 0.7698 $\pm$ 0.0000 & \underline{0.9944 $\pm$ 0.0000} & \underline{0.9945 $\pm$ 0.0000} \\ \hline
+        XGBoost       & 0.6072 $\pm$ 0.0019 & 0.6010 $\pm$ 0.0024 & 0.7438 $\pm$ 0.0102 & 0.7484 $\pm$ 0.0121 & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
+        Soft Voting   & \textbf{0.6430 $\pm$ 0.0007} & \textbf{0.6401 $\pm$ 0.0009} & \textbf{0.7958 $\pm$ 0.0029} & \textbf{0.8029 $\pm$ 0.0026} & \textbf{0.9972 $\pm$ 0.0000} & \textbf{0.9972 $\pm$ 0.0000} \\ \hline
+        Stacking      & \underline{0.6398 $\pm$ 0.0015} & \underline{0.6384 $\pm$ 0.0015} & \underline{0.7792 $\pm$ 0.0106} & \underline{0.7890 $\pm$ 0.0106} & \underline{0.9944 $\pm$ 0.0000} & \underline{0.9945 $\pm$ 0.0000} \\ \hline
+        \multicolumn{7}{|c|}{\textbf{2. Kịch bản chia độc lập theo người nói (\texttt{speaker\_id})}} \\ \hline
+        \multirow{2}{*}{\textbf{Mô hình}} & \multicolumn{2}{c|}{\textbf{CREMA-D}} & \multicolumn{2}{c|}{\textbf{RAVDESS}} & \multicolumn{2}{c|}{\textbf{TESS}} \\ \cline{2-7} 
+         & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} & \textbf{Acc} & \textbf{Macro-F1} \\ \hline
+        Random Forest & 0.5733 $\pm$ 0.0040 & 0.5670 $\pm$ 0.0048 & 0.5253 $\pm$ 0.0143 & 0.5222 $\pm$ 0.0105 & 0.3114 $\pm$ 0.0128 & 0.2281 $\pm$ 0.0198 \\ \hline
+        SVM           & 0.6311 $\pm$ 0.0000 & 0.6331 $\pm$ 0.0000 & 0.6439 $\pm$ 0.0000 & 0.6502 $\pm$ 0.0000 & \textbf{0.6175 $\pm$ 0.0000} & \textbf{0.5746 $\pm$ 0.0000} \\ \hline
+        XGBoost       & 0.6164 $\pm$ 0.0050 & 0.6180 $\pm$ 0.0050 & 0.6263 $\pm$ 0.0156 & 0.6240 $\pm$ 0.0209 & 0.3683 $\pm$ 0.0088 & 0.3010 $\pm$ 0.0116 \\ \hline
+        Soft Voting   & \textbf{0.6409 $\pm$ 0.0058} & \textbf{0.6422 $\pm$ 0.0054} & \textbf{0.6919 $\pm$ 0.0094} & \textbf{0.6967 $\pm$ 0.0074} & \underline{0.4389 $\pm$ 0.0081} & \underline{0.3838 $\pm$ 0.0101} \\ \hline
+        Stacking      & \underline{0.6396 $\pm$ 0.0035} & \underline{0.6420 $\pm$ 0.0037} & \underline{0.6717 $\pm$ 0.0094} & \underline{0.6744 $\pm$ 0.0094} & 0.3844 $\pm$ 0.0073 & 0.3088 $\pm$ 0.0118 \\ \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\section{Phân tích và đánh giá kết quả}
+Từ số liệu thực nghiệm trong Bảng~\ref{tab:results_all}, nhóm rút ra các nhận xét quan trọng sau:
+
+\begin{itemize}
+    \item \textbf{Hiệu quả của các mô hình kết hợp:} Hai phương pháp kết hợp là \textbf{Soft Voting} và \underline{Stacking} lần lượt giữ vị trí cao nhất và cao nhì trên hầu hết các bộ dữ liệu ở cả hai cách chia. Riêng trên tập \textbf{TESS} ở kịch bản chia theo \texttt{speaker\_id}, Soft Voting đạt hạng nhì (Acc: \underline{0.4389}, Macro-F1: \underline{0.3838}) xếp sau mô hình đơn lẻ SVM. {\color{red}\textit{Điều này cho thấy việc kết hợp SVM với XGBoost thực sự mang lại hiệu quả vượt trội trong bài toán phân loại cảm xúc đa miền này.}}
+
+    \item \textbf{So sánh trong nhóm 3 mô hình đơn lẻ:} Xét riêng ba mô hình độc lập (Random Forest, SVM, XGBoost), \textbf{SVM} đạt kết quả cao nhất trên hầu hết các kịch bản thử nghiệm:
+    \begin{itemize}
+        \item \textit{Kịch bản chia theo cảm xúc:} CREMA-D đạt Acc = 0.6188, Macro-F1 = 0.6151; RAVDESS đạt Acc = 0.7688, Macro-F1 = 0.7698; TESS đạt Acc = \underline{0.9944}, Macro-F1 = \underline{0.9945}.
+        \item \textit{Kịch bản chia theo \texttt{speaker\_id}:} CREMA-D đạt Acc = 0.6311, Macro-F1 = 0.6331; RAVDESS đạt Acc = 0.6439, Macro-F1 = 0.6502; TESS đạt Acc = \textbf{0.6175}, Macro-F1 = \textbf{0.5746}.
+    \end{itemize}
+
+    \item \textbf{Lý giải hiện tượng độ lệch chuẩn $\text{std} = 0$ ở SVM:} Kết quả của mô hình SVM có độ lệch chuẩn bằng $0$ tuyệt đối qua cả 3 lần chạy với các hạt giống ngẫu nhiên khác nhau. Nguyên nhân là do thuật toán SVM tìm nghiệm tối ưu toàn cục thông qua việc giải bài toán quy hoạch lồi (Quadratic Programming) mang tính xác định (deterministic) trên toàn bộ tập dữ liệu huấn luyện và đầy đủ 355 đặc trưng. Quá trình này không sử dụng cơ chế lấy mẫu ngẫu nhiên (subsampling) hay lựa chọn ngẫu nhiên tập con đặc trưng như Random Forest và XGBoost, do đó kết quả dự đoán hoàn toàn bất biến khi thay đổi \texttt{random\_seed}.
+
+    \item \textbf{Ảnh hưởng của chiến lược phân chia dữ liệu:} Ở kịch bản chia theo \texttt{speaker\_id}, hiệu năng trên tập TESS giảm rõ rệt so với chia theo cảm xúc (từ $\sim 99.7\%$ xuống $61.75\%$ với SVM và $43.89\%$ với Soft Voting) do TESS chỉ có 2 diễn viên thuộc hai độ tuổi khác nhau; khi tách hoàn toàn người nói, đặc trưng âm sắc cá nhân không còn được chia sẻ giữa tập huấn luyện và tập kiểm thử.
+\end{itemize}
+
+% ==============================================================================
+% CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% ==============================================================================
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section{Kết quả đạt được}
+Qua quá trình nghiên cứu và thực nghiệm trên bài toán phân loại cảm xúc từ giọng nói đa miền, nhóm đã hoàn thành các mục tiêu đề ra:
+\begin{itemize}
+    \item Xây dựng thành công bộ dữ liệu đặc trưng dạng bảng 355 chiều đồng bộ trên 3 miền dữ liệu (CREMA-D, RAVDESS, TESS) cho 6 nhãn cảm xúc cơ bản.
+    \item Khảo sát, tinh chỉnh siêu tham số và đánh giá khách quan 5 mô hình học máy trên hai kịch bản chia tập (phân tầng cảm xúc và độc lập người nói), chứng minh tính ưu việt của phương pháp kết hợp \textbf{Soft Voting (SVM + XGBoost)} so với các mô hình đơn lẻ.
+    \item Đóng gói hoàn chỉnh ứng dụng minh họa trực quan phục vụ kiểm thử dự đoán cảm xúc từ tệp âm thanh thực tế.
+\end{itemize}
+
+\section{Hạn chế và hướng phát triển}
+Bên cạnh các kết quả đạt được, nghiên cứu vẫn còn một số điểm hạn chế cần tiếp tục cải thiện trong tương lai:
+\begin{itemize}
+    \item \textbf{Chênh lệch miền dữ liệu (Domain Shift):} Hiệu năng vẫn suy giảm đáng kể khi kiểm thử trên người nói hoàn toàn mới ở các tập có ít diễn viên như TESS. Hướng phát triển tiếp theo là áp dụng các kỹ thuật chuẩn hóa theo từng người nói (\textit{Speaker Normalization}) hoặc thích nghi miền (\textit{Domain Adaptation}).
+    \item \textbf{Mở rộng đặc trưng và mô hình học sâu:} Kết hợp các đặc trưng học sâu trích xuất từ các mô hình tiền huấn luyện âm thanh như \textit{wav2vec 2.0} hoặc \textit{HuBERT} cùng bộ đặc trưng âm học truyền thống để nâng cao độ chính xác nhận diện.
+\end{itemize}
+
+% ==============================================================================
+% TÀI LIỆU THAM KHẢO
+% ==============================================================================
+\begin{thebibliography}{9}
+    \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+    \bibitem{tess} Dupuis, K., \& Pichora-Fuller, M. K. (2010). \textit{Toronto Emotional Speech Set (TESS)}. University of Toronto, Psychology Department.
+
+    \bibitem{cremad} Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., \& Verma, R. (2014). \textit{CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset}. IEEE Transactions on Affective Computing, 5(4), 377--390.
+
+    \bibitem{ravdess} Livingstone, S. R., \& Russo, F. A. (2018). \textit{The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS)}. PLOS ONE, 13(5), e0196391.
+
+    \bibitem{xgboost} Chen, T., \& Guestrin, C. (2016). \textit{XGBoost: A Scalable Tree Boosting System}. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785--794. doi:10.1145/2939672.2939785.
+
+    \bibitem{softvoting} Scikit-learn Developers. (n.d.). \textit{Voting Classifier}. Scikit-learn User Guide. \url{https://scikit-learn.org/stable/modules/ensemble.html}
+
+    \bibitem{stacking} Wolpert, D. H. (1992). \textit{Stacked generalization}. Neural Networks, 5(2), 241--259. doi:10.1016/S0893-6080(05)80023-1.
+\end{thebibliography}
+
 \end{document}
