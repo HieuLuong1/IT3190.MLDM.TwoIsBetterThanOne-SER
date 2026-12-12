@@ -218,6 +218,36 @@
     \scriptsize\textbf{TESS không có validation:} chỉ có 2 speaker; muốn giữ speaker tách biệt thì phải chia một vào train, một vào test.
 \end{frame}
 
+% Slide 11: Tiền xử lý dữ liệu & Trích xuất đặc trưng
+\section{Tiền xử lý dữ liệu}
+\begin{frame}{Tiền xử lý dữ liệu \& Trích xuất đặc trưng}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{\color{ModelBlue}1. Làm sạch \& Chuẩn hóa âm thanh}
+        \vspace{0.12cm}
+        \footnotesize
+        \setlength{\itemsep}{4pt}
+        \begin{itemize}
+            \item \textbf{Khử trùng \& đồng bộ nhãn:} Lọc thư mục \texttt{Actor\_*} tránh nhân đôi RAVDESS; giữ 6 nhãn chung (\textbf{10.897 mẫu} hợp lệ).
+            \item \textbf{Sửa lỗi metadata \& file hỏng:} Chuẩn hóa nhãn người nói \texttt{OA} $\rightarrow$ \texttt{OAF} (TESS); loại 1 file im lặng hoàn toàn ở CREMA-D (\texttt{max\_amp} $\le 10^{-4}$).
+            \item \textbf{Đồng nhất tín hiệu:} Chuyển toàn bộ về \textbf{Mono, 16 kHz} (\texttt{resample\_poly}).
+            \item \textbf{Cắt khoảng lặng (\texttt{top\_db = 30}):} Loại bỏ đoạn im lặng thừa ở hai đầu câu (giữ nguyên nếu đoạn sau cắt $< 0.4\text{s}$).
+        \end{itemize}
+
+        \column{0.49\textwidth}
+        \textbf{\color{ModelBlue}2. Trích xuất 355 đặc trưng âm học}
+        \vspace{0.12cm}
+        \footnotesize
+        \setlength{\itemsep}{4pt}
+        \begin{itemize}
+            \item \textbf{openSMILE eGeMAPSv02 (88 chiều):} Cao độ ($F_0$), độ rung thanh quản (Jitter, Shimmer), độ trong giọng (HNR), Formants $F_1$--$F_3$, Loudness.
+            \item \textbf{Librosa mở rộng (265 chiều):} 20 MFCC + đạo hàm $\Delta$ (10) + $\Delta^2$ (10), 7 dải Spectral Contrast, RMS, ZCR, Centroid, Bandwidth, Rolloff, Flatness (tính 5 thống kê: \textit{mean, std, q25, q75, skew}).
+            \item \textbf{Thông số khoảng lặng (2 chiều):} Tỉ lệ im lặng (\texttt{silence\_ratio}) và thời lượng lời nói thực (\texttt{active\_duration}).
+            \item \textbf{Chuẩn hóa thang đo:} Dùng \texttt{StandardScaler} (fit trên tập \texttt{Train}).
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
 % Phần 1: Giới thiệu các mô hình (5 slide gọn, 2 cột)
 \section{Mô hình sử dụng}
 
@@ -473,5 +503,103 @@
 
         \item \textbf{Hiện tượng độ lệch chuẩn $\text{std} = 0$ ở SVM:} Do thuật toán SVM tìm nghiệm tối ưu toàn cục thông qua bài toán quy hoạch lồi (Quadratic Programming) xác định (deterministic) trên toàn bộ tập dữ liệu và tất cả 355 đặc trưng, không sử dụng cơ chế lấy mẫu ngẫu nhiên (subsampling) hay chọn tập con đặc trưng như Random Forest và XGBoost, nên kết quả hoàn toàn bất biến khi thay đổi \texttt{random\_seed}.
     \end{itemize}
+\end{frame}
+
+% Slide 20: Đánh giá định tính
+\begin{frame}{Đánh giá định tính}
+    \begin{columns}[T,onlytextwidth]
+        % Cột trái: Ma trận nhầm lẫn
+        \column{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, height=0.48\textheight, keepaspectratio]{{nhamlan.drawio}.png}
+
+        \vspace{0.12cm}
+        \raggedright
+        \scriptsize
+        \textbf{\color{ModelBlue}RAVDESS -- \texttt{speaker\_id}:}
+        \begin{itemize}
+            \setlength{\itemsep}{2pt}
+            \item \textbf{Tăng TP ở các cảm xúc chủ đạo (Soft Voting):} \textit{angry} tăng $0.71 \rightarrow \mathbf{0.81}$, \textit{disgust} tăng $0.79 \rightarrow \mathbf{0.81}$, \textit{sad} tăng $0.54 \rightarrow \mathbf{0.74}$.
+            \item \textbf{Giảm nhầm lẫn chéo cảm xúc tương đồng:} \textit{sad} $\leftrightarrow$ \textit{disgust} giảm lần lượt từ $0.29 \rightarrow \mathbf{0.17}$ và $0.17 \rightarrow \mathbf{0.14}$.
+        \end{itemize}
+
+        % Cột phải: Trực quan hóa PCA
+        \column{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, height=0.48\textheight, keepaspectratio]{dinhtinh.png}
+
+        \vspace{0.12cm}
+        \raggedright
+        \scriptsize
+        \textbf{\color{ModelBlue}Phân tích không gian đặc trưng (PCA):}
+        \begin{itemize}
+            \setlength{\itemsep}{2pt}
+            \item \textbf{Chồng chéo phân bố:} Khi chiếu qua PCA, hai lớp \textit{disgust} và \textit{sad} có vùng phân bố đan xen, chồng chéo lên nhau.
+            \item \textbf{Cải thiện từ Soft Voting:} Giúp sửa đúng \textbf{3/7} mẫu bị SVM dự đoán nhầm từ nhãn thực ($\text{GT} = \textit{sad}$) sang \textit{disgust}.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+% Slide: Giao diện ứng dụng (Để trống nội dung điền sau)
+% ==============================================================================
+\section{Giao diện ứng dụng}
+\begin{frame}{Giao diện ứng dụng}
+    % Điền hình ảnh minh họa hoặc mô tả giao diện ứng dụng tại đây
+\end{frame}
+
+% ==============================================================================
+% Slide: Hạn chế (1 cột - Ngắn gọn, đi thẳng trọng tâm)
+% ==============================================================================
+\section{Hạn chế \& Kết luận}
+\begin{frame}{Hạn chế}
+    \centering
+    \includegraphics[width=0.92\textwidth, height=0.48\textheight, keepaspectratio]{tess.png}
+
+    \vspace{0.15cm}
+    \raggedright
+    \footnotesize
+    \setlength{\itemsep}{4pt}
+    \textbf{\color{ModelBlue}Biến động mạnh trên bộ dữ liệu TESS:}
+    \begin{itemize}
+        \item \textbf{Dữ liệu phân cụm theo người nói:} TESS chỉ có 2 diễn viên (\texttt{OAF}, \texttt{YAF}) chênh lệch lớn về âm sắc; 6 cảm xúc của cùng 1 người nằm gần nhau hơn các mẫu cùng lớp giữa 2 người (khiến chia theo cảm xúc đạt $\sim \mathbf{0.995}$ do trùng người nói).
+        \item \textbf{XGBoost nhạy cảm với dịch chuyển phân bố:} Khi tách theo \texttt{speaker\_id}, XGBoost dễ bị khớp theo đặc trưng giọng nói của tập huấn luyện ($\text{Acc} = \mathbf{0.3683}$), kéo theo kết quả tổ hợp Soft Voting ($\mathbf{0.4389}$) giảm mạnh so với SVM ($\mathbf{0.6175}$).
+    \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% Slide: Kết luận & Định hướng phát triển (Rút gọn từ khóa in đậm)
+% ==============================================================================
+\begin{frame}{Kết luận \& Định hướng phát triển}
+    \begin{columns}[T,onlytextwidth]
+        % Cột trái: Kết luận
+        \column{0.48\textwidth}
+        \textbf{\color{ModelBlue}1. Kết luận}
+        \vspace{0.18cm}
+        \small
+        \setlength{\itemsep}{8pt}
+        \begin{itemize}
+            \item \textbf{Hiệu quả mô hình đôi:} \textbf{Soft Voting (SVM + XGBoost)} vượt trội và ổn định nhất trên đa miền.
+            \item \textbf{Ưu thế đặc trưng dạng bảng:} Hiệu quả cao trên tập dữ liệu quy mô vừa và nhỏ.
+            \item \textbf{Tối ưu tài nguyên phần cứng:} Huấn luyện và suy luận nhanh hoàn toàn trên \textbf{CPU}.
+        \end{itemize}
+
+        % Cột phải: Định hướng phát triển & Mã nguồn
+        \column{0.49\textwidth}
+        \textbf{\color{ModelBlue}2. Định hướng phát triển}
+        \vspace{0.18cm}
+        \small
+        \setlength{\itemsep}{8pt}
+        \begin{itemize}
+            \item \textbf{Tăng cường dữ liệu (Augmentation):} Giảm quá khớp (\textit{overfitting}) trên tập dữ liệu nhỏ.
+            \item \textbf{Chuẩn hóa theo người nói:} Giảm sự phụ thuộc vào âm sắc cá nhân.
+        \end{itemize}
+
+        \vspace{0.35cm}
+        \begin{block}{Mã nguồn thực nghiệm}
+            \footnotesize
+            \texttt{https://github.com/...} \textit{(Đang cập nhật)}
+        \end{block}
+    \end{columns}
 \end{frame}
 \end{document}
