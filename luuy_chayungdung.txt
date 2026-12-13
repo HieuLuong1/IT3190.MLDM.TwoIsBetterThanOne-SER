@@ -1,0 +1,6 @@
+cd /mnt/c/Users/ThinkPad/Downloads/ser-demo-system
+source .venv_wsl/bin/activate
+
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
+
+http://localhost:8000
