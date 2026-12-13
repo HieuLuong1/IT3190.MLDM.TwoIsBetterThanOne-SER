@@ -1,0 +1,73 @@
+paths:
+  kaggle_speaker_csv: "/kaggle/input/datasets/quhiulng/ser-speaker/tabular_features_v2_raw.csv"
+  kaggle_emotion_csv: "/kaggle/input/datasets/quhiulng/ser-emotion/tabular_features_v2_emotion_split.csv"
+  local_speaker_csv: "ser_features/tabular_features_v2_raw.csv"
+  local_emotion_csv: "ser_features/tabular_features_v2_emotion_split.csv"
+  output_dir: "outputs"
+
+audio:
+  target_sr: 16000
+  top_db: 30
+  min_active_sec: 0.4
+  n_fft: 1024
+  hop_length: 256
+  n_mels: 64
+  n_mfcc: 20
+
+experiment:
+  seeds: [42, 7, 205]
+  val_seed: 42
+  n_folds: 5
+  emotions: ["angry", "disgust", "fear", "happy", "neutral", "sad"]
+  datasets: ["ALL", "CREMA-D", "RAVDESS", "TESS"]
+
+models:
+  speaker:
+    rf:
+      criterion: "gini"
+      n_estimators: 100
+      max_depth: 50
+      min_samples_split: 2
+      min_samples_leaf: 1
+      max_features: 0.15
+      class_weight: null
+    svm:
+      kernel: "rbf"
+      C: 2
+      gamma: 0.005
+      class_weight: null
+    xgb:
+      max_depth: 5
+      learning_rate: 0.3
+      n_estimators: 200
+      subsample: 0.9
+      colsample_bytree: 1.0
+    ensemble:
+      w_svm: 0.7
+      w_xgb: 0.3
+      meta_C: 0.01
+
+  emotion:
+    rf:
+      criterion: "entropy"
+      n_estimators: 200
+      max_depth: 25
+      min_samples_split: 2
+      min_samples_leaf: 1
+      max_features: 0.15
+      class_weight: "balanced"
+    svm:
+      kernel: "rbf"
+      C: 2
+      gamma: "scale"
+      class_weight: null
+    xgb:
+      max_depth: 6
+      learning_rate: 0.1
+      n_estimators: 200
+      subsample: 1.0
+      colsample_bytree: 0.8
+    ensemble:
+      w_svm: 0.6
+      w_xgb: 0.4
+      meta_C: 10.0
