@@ -149,6 +149,52 @@ Trong phạm vi bài tập lớn học phần, nhóm thực hiện ba đóng gó
     \item \textbf{Ứng dụng có giao diện dùng để phân loại cảm xúc:} Đóng gói sản phẩm thành ứng dụng trực quan phục vụ kiểm thử nhận diện cảm xúc từ giọng nói.
 \end{enumerate}
 
+\subsection{Tổ chức mã nguồn và Khả năng tái lập thực nghiệm}
+Toàn bộ mã nguồn thực nghiệm, các sổ tay tính toán (Jupyter Notebooks) kèm kết quả chạy, tài liệu báo cáo và gói ứng dụng minh họa được quản lý tập trung trên kho lưu trữ GitHub tại địa chỉ:
+\begin{center}
+    \url{https://github.com/HieuLuong1/IT3190.MLDM.TwoIsBetterThanOne-SER}
+\end{center}
+
+Bên cạnh đó, hai bộ dữ liệu đặc trưng âm học 355 chiều đã qua tiền xử lý được công bố sẵn trên nền tảng Kaggle nhằm phục vụ việc tải và tái lập nhanh các thí nghiệm mà không cần trích xuất lại từ tệp âm thanh thô:
+\begin{itemize}
+    \item \textbf{Dữ liệu chia độc lập người nói (Speaker-Split):} \url{https://www.kaggle.com/datasets/quhiulng/ser-speaker}
+    \item \textbf{Dữ liệu phân tầng theo cảm xúc (Emotion-Split):} \url{https://www.kaggle.com/datasets/quhiulng/ser-emotion}
+\end{itemize}
+
+Cây thư mục của kho lưu trữ được tổ chức theo hướng mô-đun hóa rõ ràng giữa phần thử nghiệm tương tác, mã nguồn thực thi tự động và sản phẩm đóng gói:
+
+\begin{verbatim}
+IT3190.MLDM.TwoIsBetterThanOne-SER/
+|-- notebooks/                  # Cac notebook thuc nghiem kem ket qua
+|   |-- 01_preprocessing_and_feature_extraction.ipynb
+|   |-- 02_speaker_split_single_models.ipynb
+|   |-- 03_emotion_split_single_models.ipynb
+|   |-- 04_ensemble_soft_voting_and_stacking.ipynb
+|   +-- 05_error_analysis_and_visualization.ipynb
+|-- src/                        # Ma nguon mo-dun hoa & cau hinh
+|   |-- config.yaml
+|   |-- preprocessing.py
+|   |-- training.py
+|   +-- visualization.py
+|-- reports/                    # Ma nguon LaTeX bao cao & slide
+|   |-- Hinhve/
+|   |-- main.tex
+|   |-- main.pdf
+|   |-- slide.tex
+|   +-- slide.pdf
+|-- ser-demo-system-main.zip    # Goi ma nguon ung dung demo web
+|-- luuy_chayungdung.txt        # Huong dan cai dat & van hanh demo
+|-- requirements.txt            # Danh sach thu vien phu thuoc
++-- README.md
+\end{verbatim}
+
+Vai trò cụ thể của từng thành phần trong hệ thống bao gồm:
+\begin{itemize}
+    \item \textbf{Thư mục \texttt{notebooks/}:} Lưu trữ tuần tự 5 quy trình thực nghiệm từ tiền xử lý âm thanh, trích xuất đặc trưng (\texttt{01}), khảo sát siêu tham số các mô hình đơn lẻ trên hai kịch bản chia dữ liệu (\texttt{02}, \texttt{03}), huấn luyện học tổ hợp (\texttt{04}) đến phân tích lỗi bằng phép chiếu PCA 2D (\texttt{05}).
+    \item \textbf{Thư mục \texttt{src/}:} Tách biệt mã nguồn thành các mô-đun độc lập phục vụ chạy tự động qua dòng lệnh (CLI); trong đó \texttt{config.yaml} quản lý tập trung đường dẫn dữ liệu, thông số trích xuất và bộ siêu tham số tối ưu của từng mô hình.
+    \item \textbf{Thư mục \texttt{reports/}:} Chứa toàn bộ mã nguồn biên dịch báo cáo khoa học (\texttt{main.tex}), bài trình bày (\texttt{slide.tex}) cùng thư mục hình vẽ minh họa (\texttt{Hinhve/}).
+    \item \textbf{Gói ứng dụng minh họa (\texttt{ser-demo-system-main.zip}):} Đóng gói mã nguồn hệ thống web \textit{SER Demo Studio} kèm tệp hướng dẫn triển khai nhanh \texttt{luuy\_chayungdung.txt} tại thư mục gốc.
+\end{itemize}
 % ==============================================================================
 % CHƯƠNG 2: DỮ LIỆU VÀ CHIẾN LƯỢC PHÂN CHIA
 % ==============================================================================
