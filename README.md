@@ -17,6 +17,13 @@
 - `reports/`: Mã nguồn báo cáo LaTeX (`main.tex`) và slide thuyết trình Beamer (`slides.tex`).
 - `ser-demo-system.zip`: Gói ứng dụng demo web **SER Demo Studio**.
 
+## Bộ dữ liệu đặc trưng (Kaggle Datasets)
+Toàn bộ 355 đặc trưng âm học (`openSMILE eGeMAPSv02` + `Librosa` + thống kê khoảng lặng) đã được trích xuất sẵn và chia theo 2 kịch bản thực nghiệm trên Kaggle:
+- **Speaker-Split (Độc lập người nói):** [quhiulng/ser-speaker](https://www.kaggle.com/datasets/quhiulng/ser-speaker) (`tabular_features_v2_raw.csv`)
+- **Emotion-Split (Phân tầng theo cặp dataset–cảm xúc):** [quhiulng/ser-emotion](https://www.kaggle.com/datasets/quhiulng/ser-emotion) (`tabular_features_v2_emotion_split.csv`)
+
+Khi chạy trên Local, tải hai file `.csv` trên về thư mục `ser_features/` để `src/training.py` tự động nạp dữ liệu.
+
 ## Chạy nhanh bằng CLI
 ```bash
 pip install -r requirements.txt
